@@ -1018,25 +1018,20 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'gym_plan_v3_visual_state';
+    const STORAGE_KEY = 'gym_plan_v4_vtaper_state';
 
     const EXERCISE_SVGS = {
       "warmup_narrow": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Left: Running figure -->
       <line x1="18" y1="102" x2="102" y2="102" stroke="var(--svg-equip)" stroke-width="3" stroke-linecap="round"/>
       <circle cx="62" cy="30" r="8" fill="var(--svg-body)"/>
       <path d="M60 39 L53 64 L36 82 M53 64 L68 78 L64 98" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M58 44 L74 54 M58 44 L44 56" stroke="var(--svg-body)" stroke-width="4.5" stroke-linecap="round"/>
       <path d="M24 44 L36 44 M20 54 L34 54" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round"/>
-      <!-- Divider -->
       <line x1="118" y1="22" x2="118" y2="98" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
-      <!-- Right: Narrow grip pull-up -->
       <line x1="138" y1="22" x2="222" y2="22" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
       <circle cx="180" cy="48" r="7.5" fill="var(--svg-body)"/>
-      <!-- Close grip hands -->
       <path d="M170 22 L171 42 L180 56 L189 42 L190 22" stroke="var(--svg-body)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M180 56 L180 82 L174 102 M180 82 L186 102" stroke="var(--svg-body)" stroke-width="5" stroke-linecap="round"/>
-      <!-- Highlight close hands + lats -->
       <circle cx="170" cy="22" r="4" fill="var(--svg-accent)"/>
       <circle cx="190" cy="22" r="4" fill="var(--svg-accent)"/>
       <path d="M174 58 L180 70 L186 58" fill="var(--svg-accent)" opacity="0.85"/>
@@ -1044,15 +1039,12 @@
       <text x="180" y="114" text-anchor="middle" font-size="9" font-weight="700" fill="var(--svg-accent)">ENG / INNEN</text>
     </svg>`,
       "warmup_wide": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Left: Running figure -->
       <line x1="18" y1="102" x2="102" y2="102" stroke="var(--svg-equip)" stroke-width="3" stroke-linecap="round"/>
       <circle cx="62" cy="30" r="8" fill="var(--svg-body)"/>
       <path d="M60 39 L53 64 L36 82 M53 64 L68 78 L64 98" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M58 44 L74 54 M58 44 L44 56" stroke="var(--svg-body)" stroke-width="4.5" stroke-linecap="round"/>
       <path d="M24 44 L36 44 M20 54 L34 54" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round"/>
-      <!-- Divider -->
       <line x1="118" y1="22" x2="118" y2="98" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
-      <!-- Right: Wide grip pull-up -->
       <line x1="134" y1="22" x2="226" y2="22" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
       <circle cx="180" cy="48" r="7.5" fill="var(--svg-body)"/>
       <path d="M148 22 L162 46 L180 56 L198 46 L212 22" stroke="var(--svg-body)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1063,212 +1055,182 @@
       <path d="M220 68 L220 42 M215 48 L220 41 L225 48" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="180" y="114" text-anchor="middle" font-size="9" font-weight="700" fill="var(--svg-accent)">BREIT / AUSSEN</text>
     </svg>`,
+      "warmup_run_shoulder": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Left: Running -->
+      <line x1="18" y1="102" x2="102" y2="102" stroke="var(--svg-equip)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="62" cy="30" r="8" fill="var(--svg-body)"/>
+      <path d="M60 39 L53 64 L36 82 M53 64 L68 78 L64 98" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M58 44 L74 54 M58 44 L44 56" stroke="var(--svg-body)" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M24 44 L36 44 M20 54 L34 54" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Divider -->
+      <line x1="118" y1="22" x2="118" y2="98" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <!-- Right: Band Pull-Aparts / Shoulder Activation -->
+      <circle cx="180" cy="28" r="8" fill="var(--svg-body)"/>
+      <path d="M168 44 L192 44 L189 74 L171 74 Z" fill="var(--svg-body)"/>
+      <path d="M174 74 L172 102 M186 74 L188 102" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Arms pulling band apart horizontally -->
+      <path d="M168 46 L138 48 M192 46 L222 48" stroke="var(--svg-body)" stroke-width="5" stroke-linecap="round"/>
+      <line x1="138" y1="48" x2="222" y2="48" stroke="var(--svg-accent)" stroke-width="3.5" stroke-dasharray="5 2"/>
+      <!-- Outward arrows -->
+      <path d="M150 34 L134 34 M140 30 L133 34 L140 38" stroke="var(--svg-arrow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M210 34 L226 34 M220 30 L227 34 L220 38" stroke="var(--svg-arrow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="180" y="114" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">SCHULTER-AKTIVIERUNG</text>
+    </svg>`,
       "bench_flat": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Flat bench -->
       <rect x="46" y="76" width="128" height="10" rx="4" fill="var(--svg-equip)"/>
       <line x1="66" y1="86" x2="66" y2="108" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
       <line x1="154" y1="86" x2="154" y2="108" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
       <line x1="30" y1="108" x2="210" y2="108" stroke="var(--border)" stroke-width="2"/>
-      <!-- Athlete lying flat -->
       <circle cx="64" cy="66" r="8.5" fill="var(--svg-body)"/>
       <path d="M74 71 L142 71 L168 74 L178 104" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Chest highlight -->
       <ellipse cx="98" cy="69" rx="14" ry="5.5" fill="var(--svg-accent)"/>
-      <!-- Arms pressing barbell -->
       <path d="M98 69 L98 34" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round"/>
-      <!-- Barbell -->
       <line x1="88" y1="30" x2="108" y2="30" stroke="var(--svg-equip)" stroke-width="4" stroke-linecap="round"/>
       <circle cx="98" cy="30" r="13" stroke="var(--svg-equip)" stroke-width="4.5" fill="var(--surface)"/>
       <circle cx="98" cy="30" r="4" fill="var(--svg-equip)"/>
-      <!-- Motion arrows -->
       <path d="M126 52 L126 24 M121 30 L126 23 L131 30" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M126 52 L126 58" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-dasharray="3 3"/>
     </svg>`,
       "bench_incline": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- 30 deg incline bench -->
       <path d="M56 54 L122 84 L162 84" stroke="var(--svg-equip)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
       <line x1="74" y1="68" x2="68" y2="108" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
       <line x1="146" y1="88" x2="146" y2="108" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
       <line x1="30" y1="108" x2="210" y2="108" stroke="var(--border)" stroke-width="2"/>
-      <!-- Athlete on incline -->
       <circle cx="72" cy="46" r="8.5" fill="var(--svg-body)"/>
       <path d="M80 56 L124 76 L158 76 L172 104" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Upper chest highlight -->
       <ellipse cx="92" cy="58" rx="11" ry="5.5" transform="rotate(24 92 58)" fill="var(--svg-accent)"/>
-      <!-- Arm + Dumbbell straight up -->
       <path d="M94 59 L94 24" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
       <rect x="81" y="16" width="26" height="10" rx="4" fill="var(--svg-equip)"/>
-      <!-- Arrow -->
       <path d="M122 48 L122 20 M117 26 L122 19 L127 26" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="168" y="34" font-size="9.5" font-weight="700" fill="var(--svg-accent)">30° BANK</text>
     </svg>`,
       "dips": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Dip station bars -->
       <path d="M62 108 L62 56 L112 56" stroke="var(--svg-equip)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M148 108 L148 56 L176 56" stroke="var(--svg-equip)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
       <line x1="30" y1="108" x2="210" y2="108" stroke="var(--border)" stroke-width="2"/>
-      <!-- Leaning forward torso -->
       <circle cx="136" cy="24" r="8.5" fill="var(--svg-body)"/>
       <path d="M129 33 L108 66 L116 94 L106 100" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Arm bent on bar -->
       <path d="M125 38 L100 44 L108 56" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Chest & triceps highlight -->
       <ellipse cx="122" cy="44" rx="10" ry="6" transform="rotate(-48 122 44)" fill="var(--svg-accent)"/>
-      <!-- Optional weight plate hanging -->
       <circle cx="108" cy="84" r="8" stroke="var(--svg-equip)" stroke-width="3" fill="var(--surface)" stroke-dasharray="2 1"/>
-      <!-- Vertical movement arrow -->
       <path d="M188 42 L188 76 M183 48 L188 41 L193 48 M183 70 L188 77 L193 70" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="190" y="96" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">VORLEHNEN</text>
     </svg>`,
       "pec_fly": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Top-down biomechanical view of Butterfly / Pec Fly -->
-      <!-- Seat pad -->
       <rect x="94" y="76" width="52" height="14" rx="5" fill="var(--svg-equip)"/>
-      <!-- Head & shoulders from top -->
       <circle cx="120" cy="68" r="11" fill="var(--svg-body)"/>
       <path d="M90 68 Q120 56 150 68" stroke="var(--svg-body)" stroke-width="10" stroke-linecap="round"/>
-      <!-- Chest highlight -->
       <ellipse cx="109" cy="60" rx="10" ry="5" fill="var(--svg-accent)"/>
       <ellipse cx="131" cy="60" rx="10" ry="5" fill="var(--svg-accent)"/>
-      <!-- Arms curving forward -->
       <path d="M90 66 Q72 48 92 30" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
       <path d="M150 66 Q168 48 148 30" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
-      <!-- Machine handles -->
       <circle cx="92" cy="30" r="5.5" fill="var(--svg-equip)"/>
       <circle cx="148" cy="30" r="5.5" fill="var(--svg-equip)"/>
-      <!-- Curved arrows inward -->
       <path d="M62 44 Q74 22 106 22 M100 18 L107 22 L101 27" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M178 44 Q166 22 134 22 M140 18 L133 22 L139 27" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="120" y="108" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-muted)">DRAUFSICHT · ARME ZUSAMMENFÜHREN</text>
     </svg>`,
       "db_lat_raise": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Standing front view -->
       <circle cx="120" cy="24" r="8.5" fill="var(--svg-body)"/>
       <path d="M104 42 L136 42 L130 74 L110 74 Z" fill="var(--svg-body)"/>
       <path d="M113 74 L110 108 M127 74 L130 108" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round"/>
-      <!-- Side delts highlighted -->
       <circle cx="101" cy="43" r="6.5" fill="var(--svg-accent)"/>
       <circle cx="139" cy="43" r="6.5" fill="var(--svg-accent)"/>
-      <!-- Raised arms out to sides -->
       <path d="M101 43 L62 46" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
       <path d="M139 43 L178 46" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
-      <!-- Dumbbells -->
       <rect x="52" y="40" width="12" height="14" rx="3" fill="var(--svg-equip)"/>
       <rect x="176" y="40" width="12" height="14" rx="3" fill="var(--svg-equip)"/>
-      <!-- Arc arrows -->
       <path d="M68 78 Q56 64 58 55 M54 60 L58 54 L63 59" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M172 78 Q184 64 182 55 M177 59 L182 54 L186 60" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
       "triceps_overhead_rope": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Cable tower on left -->
       <rect x="26" y="16" width="12" height="92" rx="3" fill="var(--svg-equip)"/>
       <circle cx="38" cy="54" r="5" fill="var(--svg-accent)"/>
       <line x1="20" y1="108" x2="215" y2="108" stroke="var(--border)" stroke-width="2"/>
-      <!-- Cable going up & over shoulder to rope hands -->
       <line x1="42" y1="54" x2="122" y2="26" stroke="var(--svg-equip)" stroke-width="2.5" stroke-dasharray="4 2"/>
-      <!-- Rope ends -->
       <path d="M122 26 L154 22" stroke="var(--svg-accent)" stroke-width="4" stroke-linecap="round"/>
-      <!-- Athlete facing right, staggered stance, slight forward lean -->
       <circle cx="136" cy="34" r="8" fill="var(--svg-body)"/>
       <path d="M130 43 L114 74 L144 106 M114 74 L92 106" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Upper arm high overhead + forearm extending forward -->
       <path d="M127 46 L124 26 L154 22" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Long head triceps highlight -->
       <ellipse cx="122" cy="35" rx="4.5" ry="10" fill="var(--svg-accent)"/>
-      <!-- Extension arrow -->
       <path d="M142 14 L172 14 M165 10 L173 14 L165 18" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="176" y="96" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">SEIL ÜBER KOPF</text>
     </svg>`,
       "triceps_pushdown": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- High cable tower left -->
       <rect x="44" y="14" width="12" height="94" rx="3" fill="var(--svg-equip)"/>
       <line x1="56" y1="20" x2="96" y2="20" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
       <line x1="94" y1="22" x2="94" y2="70" stroke="var(--svg-equip)" stroke-width="2.5" stroke-dasharray="4 2"/>
-      <!-- Bar handle -->
       <line x1="84" y1="70" x2="104" y2="70" stroke="var(--svg-accent)" stroke-width="4.5" stroke-linecap="round"/>
       <line x1="30" y1="108" x2="210" y2="108" stroke="var(--border)" stroke-width="2"/>
-      <!-- Athlete standing facing left -->
       <circle cx="132" cy="28" r="8" fill="var(--svg-body)"/>
       <path d="M130 37 L130 72 L124 106 M130 72 L138 106" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Elbow pinned at ribcage, pushing down -->
       <path d="M128 42 L124 62 L94 70" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
       <ellipse cx="128" cy="53" rx="4.5" ry="9" fill="var(--svg-accent)"/>
-      <!-- Downward arrow -->
       <path d="M74 52 L74 82 M69 75 L74 83 L79 75" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
       "pullups": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
       <line x1="56" y1="20" x2="184" y2="20" stroke="var(--svg-equip)" stroke-width="6" stroke-linecap="round"/>
       <circle cx="120" cy="40" r="8.5" fill="var(--svg-body)"/>
-      <!-- Wide arms pulling up -->
       <path d="M84 20 L96 46 L120 52 L144 46 L156 20" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M120 52 L120 82 L113 108 M120 82 L127 108" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round"/>
-      <!-- Lats highlight (V-shape) -->
       <path d="M107 52 L120 74 L133 52 Z" fill="var(--svg-accent)"/>
-      <!-- Upward arrows -->
+      <circle cx="84" cy="20" r="4" fill="var(--svg-accent)"/>
+      <circle cx="156" cy="20" r="4" fill="var(--svg-accent)"/>
       <path d="M188 76 L188 42 M183 48 L188 41 L193 48" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="192" y="96" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">BREIT +10 KG</text>
     </svg>`,
       "seated_row": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Cable tower left + footplate + bench -->
       <rect x="24" y="18" width="12" height="90" rx="3" fill="var(--svg-equip)"/>
       <rect x="78" y="88" width="106" height="9" rx="4" fill="var(--svg-equip)"/>
       <line x1="68" y1="74" x2="80" y2="96" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
       <line x1="36" y1="62" x2="122" y2="62" stroke="var(--svg-equip)" stroke-width="2.5" stroke-dasharray="4 2"/>
-      <!-- Athlete seated upright pulling to stomach -->
       <circle cx="152" cy="30" r="8.5" fill="var(--svg-body)"/>
       <path d="M150 40 L146 78 L98 78 L76 82" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Arm pulling elbow back -->
       <path d="M148 46 L166 62 L122 62" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Mid-back highlight -->
       <ellipse cx="152" cy="55" rx="6" ry="12" fill="var(--svg-accent)"/>
-      <!-- Pull arrow right -->
       <path d="M98 44 L130 44 M123 39 L131 44 L123 49" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
       "single_lat_pulldown": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- High pulley + bench -->
-      <rect x="34" y="14" width="12" height="94" rx="3" fill="var(--svg-equip)"/>
-      <line x1="46" y1="20" x2="72" y2="20" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
-      <rect x="108" y="82" width="54" height="9" rx="4" fill="var(--svg-equip)"/>
-      <line x1="135" y1="91" x2="135" y2="108" stroke="var(--svg-equip)" stroke-width="5"/>
+      <!-- Cable tower left -->
+      <rect x="28" y="14" width="12" height="94" rx="3" fill="var(--svg-equip)"/>
+      <circle cx="40" cy="22" r="4.5" fill="var(--svg-accent)"/>
+      <line x1="18" y1="108" x2="220" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <!-- Flat dumbbell bench (Streckbank / Flachbank) in front of tower -->
+      <rect x="92" y="80" width="96" height="9" rx="4" fill="var(--svg-equip)"/>
+      <line x1="106" y1="89" x2="106" y2="108" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
+      <line x1="174" y1="89" x2="174" y2="108" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
       <!-- Diagonal cable to single handle -->
-      <line x1="70" y1="22" x2="108" y2="48" stroke="var(--svg-equip)" stroke-width="2.5" stroke-dasharray="4 2"/>
-      <!-- Athlete seated -->
-      <circle cx="136" cy="34" r="8" fill="var(--svg-body)"/>
-      <path d="M134 44 L134 76 L108 78 L104 106" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Single arm pulling elbow to hip -->
-      <path d="M132 48 L124 62 L108 48" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <ellipse cx="134" cy="59" rx="5.5" ry="11" fill="var(--svg-accent)"/>
+      <line x1="43" y1="24" x2="104" y2="48" stroke="var(--svg-equip)" stroke-width="2.5" stroke-dasharray="4 2"/>
+      <circle cx="104" cy="48" r="4.5" fill="var(--svg-accent)"/>
+      <!-- Athlete seated on flat bench facing cable tower -->
+      <circle cx="136" cy="30" r="8" fill="var(--svg-body)"/>
+      <path d="M136 40 L138 74 L112 78 L106 105" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Single arm pulling elbow down toward hip -->
+      <path d="M134 45 L126 60 L104 48" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="137" cy="57" rx="5.5" ry="11" fill="var(--svg-accent)"/>
       <!-- Diagonal pull arrow -->
-      <path d="M84 34 L102 58 M95 57 L103 59 L102 51" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="184" y="54" text-anchor="middle" font-size="9" font-weight="700" fill="var(--svg-accent)">EINARMIG</text>
+      <path d="M72 32 L96 54 M88 53 L97 55 L95 46" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="190" y="54" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">FLACHBANK</text>
+      <text x="190" y="65" text-anchor="middle" font-size="8" font-weight="700" fill="var(--text-muted)">EINARMIG</text>
     </svg>`,
       "pullover": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Cable tower left -->
       <rect x="34" y="14" width="12" height="94" rx="3" fill="var(--svg-equip)"/>
       <line x1="46" y1="22" x2="100" y2="48" stroke="var(--svg-equip)" stroke-width="2.5" stroke-dasharray="4 2"/>
       <line x1="20" y1="108" x2="215" y2="108" stroke="var(--border)" stroke-width="2"/>
-      <!-- Athlete hinged forward, straight arms sweeping down -->
       <circle cx="130" cy="36" r="8" fill="var(--svg-body)"/>
       <path d="M136 44 L162 68 L156 106 M162 68 L170 106" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Straight arm pulling down in arc -->
       <path d="M136 48 L100 48" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
       <path d="M136 48 L126 76" stroke="var(--svg-body)" stroke-width="3" stroke-dasharray="4 4" opacity="0.45"/>
-      <!-- Lat stretch highlight -->
       <ellipse cx="146" cy="56" rx="11" ry="5.5" transform="rotate(40 146 56)" fill="var(--svg-accent)"/>
-      <!-- Arc arrow -->
       <path d="M92 56 Q96 76 116 80 M110 76 L117 80 L110 84" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
       "biceps_curl": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
       <line x1="40" y1="108" x2="200" y2="108" stroke="var(--border)" stroke-width="2"/>
-      <!-- Standing side view -->
       <circle cx="116" cy="24" r="8.5" fill="var(--svg-body)"/>
       <path d="M116 34 L116 72 L112 106 M116 72 L122 106" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round"/>
-      <!-- Arm curling EZ bar up -->
       <path d="M116 40 L116 62 L144 46" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Biceps highlight -->
       <ellipse cx="121" cy="51" rx="5" ry="9" fill="var(--svg-accent)"/>
-      <!-- EZ Bar -->
       <circle cx="146" cy="44" r="8" stroke="var(--svg-equip)" stroke-width="3.5" fill="var(--surface)"/>
-      <!-- Curl arc arrow -->
       <path d="M158 72 Q168 58 158 42 M155 48 L158 41 L164 46" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
       "hammer_curl": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1276,238 +1238,267 @@
       <circle cx="114" cy="24" r="8.5" fill="var(--svg-body)"/>
       <path d="M114 34 L114 72 L110 106 M114 72 L120 106" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round"/>
       <path d="M114 40 L114 62 L144 48" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Brachialis + Forearm highlight -->
       <ellipse cx="119" cy="52" rx="4.5" ry="8" fill="var(--svg-accent)"/>
       <ellipse cx="131" cy="54" rx="8" ry="4" transform="rotate(-24 131 54)" fill="var(--svg-accent)"/>
-      <!-- Vertical dumbbell (neutral hammer grip) -->
       <rect x="142" y="34" width="9" height="24" rx="3" fill="var(--svg-equip)"/>
       <path d="M162 72 Q170 58 162 42 M158 48 L162 41 L167 47" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="184" y="96" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">NEUTRALGRIFF</text>
     </svg>`,
       "hack_squat": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Angled Hack Squat rail (45 deg) -->
       <line x1="56" y1="104" x2="128" y2="20" stroke="var(--svg-equip)" stroke-width="6" stroke-linecap="round"/>
-      <!-- Foot platform -->
       <line x1="120" y1="106" x2="168" y2="106" stroke="var(--svg-equip)" stroke-width="6" stroke-linecap="round"/>
-      <!-- Athlete on sled -->
       <circle cx="112" cy="36" r="8" fill="var(--svg-body)"/>
       <path d="M106 45 L88 68 L134 74 L144 102" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Quads highlight -->
       <ellipse cx="114" cy="70" rx="14" ry="5.5" transform="rotate(8 114 70)" fill="var(--svg-accent)"/>
-      <!-- Sled arrow along 45 deg rail -->
       <path d="M150 60 L170 36 M163 37 L171 35 L170 43" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
       "rdl": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
       <line x1="34" y1="108" x2="206" y2="108" stroke="var(--border)" stroke-width="2"/>
-      <!-- Hip hinge position -->
       <circle cx="152" cy="40" r="8.5" fill="var(--svg-body)"/>
-      <!-- Flat back hinged forward, slight knee bend -->
       <path d="M144 45 L100 56 L112 82 L106 106" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Straight arms holding barbell close to shins -->
       <path d="M136 48 L134 86" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
       <circle cx="134" cy="90" r="11" stroke="var(--svg-equip)" stroke-width="4" fill="var(--surface)"/>
-      <!-- Hamstrings & Glute highlight -->
       <ellipse cx="102" cy="71" rx="5.5" ry="13" transform="rotate(-18 102 71)" fill="var(--svg-accent)"/>
       <circle cx="99" cy="56" r="6" fill="var(--svg-accent)"/>
-      <!-- Hip hinge arrow backward -->
       <path d="M84 54 L62 54 M68 49 L61 54 L68 59" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="64" y="74" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">HÜFTE ZURÜCK</text>
     </svg>`,
       "leg_curl": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Lying leg curl bench -->
-      <path d="M52 74 L144 74 L164 88" stroke="var(--svg-equip)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="70" y1="80" x2="70" y2="108" stroke="var(--svg-equip)" stroke-width="5"/>
-      <line x1="146" y1="82" x2="146" y2="108" stroke="var(--svg-equip)" stroke-width="5"/>
-      <!-- Athlete lying prone -->
-      <circle cx="62" cy="60" r="8" fill="var(--svg-body)"/>
-      <path d="M72 68 L142 68 L170 44" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Hamstring highlight -->
-      <ellipse cx="128" cy="64" rx="14" ry="5" fill="var(--svg-accent)"/>
-      <!-- Roller pad on ankle -->
-      <circle cx="172" cy="42" r="7" fill="var(--svg-equip)"/>
-      <!-- Curl arc arrow -->
-      <path d="M188 72 Q192 50 176 34 M176 41 L175 33 L183 35" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Floor -->
+      <line x1="20" y1="108" x2="220" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <!-- Machine frame & seat + backrest -->
+      <rect x="64" y="34" width="11" height="44" rx="4" fill="var(--svg-equip)"/>
+      <rect x="64" y="72" width="54" height="10" rx="4" fill="var(--svg-equip)"/>
+      <line x1="74" y1="82" x2="74" y2="108" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
+      <line x1="112" y1="82" x2="112" y2="108" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
+      <!-- Athlete seated upright -->
+      <circle cx="88" cy="24" r="8.5" fill="var(--svg-body)"/>
+      <!-- Torso & Thigh -->
+      <path d="M84 35 L84 68 L128 68" stroke="var(--svg-body)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Arm gripping side handle -->
+      <path d="M85 44 L106 54" stroke="var(--svg-body)" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Thigh lock pad on top of knee -->
+      <rect x="108" y="54" width="22" height="9" rx="4.5" fill="var(--svg-equip)"/>
+      <!-- Ghosted START position: leg extended straight forward -->
+      <path d="M128 68 L176 68" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round" stroke-dasharray="5 4" opacity="0.35"/>
+      <circle cx="170" cy="76" r="5.5" stroke="var(--svg-equip)" stroke-width="2.5" stroke-dasharray="3 2" opacity="0.5"/>
+      <!-- Solid END position: lower leg curled down & back under seat -->
+      <path d="M128 68 L112 100 L122 102" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Machine lever arm + ankle roller pad -->
+      <line x1="128" y1="68" x2="106" y2="96" stroke="var(--svg-equip)" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="128" cy="68" r="4" fill="var(--surface)" stroke="var(--svg-equip)" stroke-width="2.5"/>
+      <circle cx="106" cy="96" r="6" fill="var(--svg-accent)"/>
+      <!-- Hamstring highlight underside of thigh -->
+      <ellipse cx="107" cy="72" rx="15" ry="4.5" fill="var(--svg-accent)"/>
+      <!-- Clear curved sweep arrow from extended to curled -->
+      <path d="M174 84 Q162 104 134 102 M141 97 L133 102 L140 107" stroke="var(--svg-arrow)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="184" y="42" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">BEINBEUGER</text>
+      <text x="184" y="53" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--text-muted)">FERSE ZURÜCK</text>
     </svg>`,
       "lunges": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
       <line x1="30" y1="108" x2="210" y2="108" stroke="var(--border)" stroke-width="2"/>
-      <!-- Split lunge stance -->
       <circle cx="120" cy="24" r="8" fill="var(--svg-body)"/>
       <path d="M120 34 L120 64" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round"/>
-      <!-- Front leg 90 deg, back knee near floor -->
       <path d="M120 64 L154 70 L154 105" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M120 64 L96 96 L76 105" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Arms holding dumbbells -->
       <path d="M120 40 L120 74" stroke="var(--svg-body)" stroke-width="5" stroke-linecap="round"/>
       <rect x="112" y="74" width="16" height="8" rx="3" fill="var(--svg-equip)"/>
-      <!-- Quad + Glute highlight -->
       <ellipse cx="137" cy="67" rx="12" ry="5" fill="var(--svg-accent)"/>
       <circle cx="118" cy="64" r="6" fill="var(--svg-accent)"/>
-      <!-- Down/Up arrow -->
       <path d="M186 44 L186 78 M181 50 L186 43 L191 50 M181 72 L186 79 L191 72" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
       "calf_raise": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Raised block -->
-      <rect x="96" y="96" width="44" height="12" rx="3" fill="var(--svg-equip)"/>
-      <line x1="36" y1="108" x2="204" y2="108" stroke="var(--border)" stroke-width="2"/>
-      <!-- Standing on toes -->
-      <circle cx="120" cy="22" r="8" fill="var(--svg-body)"/>
-      <path d="M120 32 L120 66 L120 92 L128 96" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Shoulder pads -->
-      <rect x="108" y="30" width="24" height="8" rx="4" fill="var(--svg-equip)"/>
-      <!-- Calf highlight -->
-      <ellipse cx="116" cy="81" rx="5.5" ry="10" fill="var(--svg-accent)"/>
-      <!-- Up/down arrow -->
-      <path d="M158 58 L158 88 M153 64 L158 57 L163 64 M153 82 L158 89 L163 82" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Floor -->
+      <line x1="20" y1="108" x2="220" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <!-- Raised Calf Block / Step on right half -->
+      <rect x="108" y="84" width="76" height="24" rx="4" fill="var(--svg-equip)"/>
+      <text x="146" y="100" text-anchor="middle" font-size="8" font-weight="700" fill="var(--surface)">STUFE / BLOCK</text>
+      <!-- LEFT GHOSTED POSITION: Heel dropped deep below step (Stretch) -->
+      <path d="M108 82 L86 98 L82 94 L108 76 Z" fill="var(--svg-body)" opacity="0.22"/>
+      <path d="M108 82 L84 97" stroke="var(--svg-body)" stroke-width="3" stroke-dasharray="4 3" opacity="0.55" stroke-linecap="round"/>
+      <!-- SOLID LOWER LEG & FOOT PUSHED HIGH ON TOES -->
+      <!-- Shin bone & calf silhouette -->
+      <path d="M96 14 L112 14 L112 72 L100 72 Z" fill="var(--svg-body)"/>
+      <!-- Sculpted Calf Muscle (Gastrocnemius) highlighted in emerald on back of leg -->
+      <path d="M97 22 Q81 36 93 58 L102 68 L102 22 Z" fill="var(--svg-accent)"/>
+      <!-- Foot arched high on ball of foot on the step edge -->
+      <path d="M100 68 L112 68 L128 83 L112 84 L96 74 Z" fill="var(--svg-body)"/>
+      <!-- Pivot dot at ball of foot -->
+      <circle cx="118" cy="83" r="4" fill="var(--svg-accent)"/>
+      <!-- Clear vertical Up/Down Arrow beside the heel -->
+      <path d="M64 46 L64 96 M58 53 L64 45 L70 53 M58 89 L64 97 L70 89" stroke="var(--svg-arrow)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Clear German cues -->
+      <text x="42" y="54" text-anchor="middle" font-size="8" font-weight="800" fill="var(--svg-accent)">HOCH</text>
+      <text x="42" y="96" text-anchor="middle" font-size="8" font-weight="700" fill="var(--text-muted)">TIEF</text>
+      <text x="178" y="34" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">FERSE TIEF DEHNEN</text>
+      <text x="178" y="46" text-anchor="middle" font-size="8" font-weight="700" fill="var(--text-muted)">&amp; HOCH DRÜCKEN</text>
     </svg>`,
       "leg_raise": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Pull-up bar -->
       <line x1="68" y1="18" x2="152" y2="18" stroke="var(--svg-equip)" stroke-width="6" stroke-linecap="round"/>
-      <!-- Hanging figure curling legs up -->
       <circle cx="110" cy="36" r="8" fill="var(--svg-body)"/>
       <path d="M110 18 L110 68 L158 64" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Abs highlight -->
       <rect x="107" y="47" width="8" height="19" rx="4" fill="var(--svg-accent)"/>
-      <!-- Curved upward arrow -->
       <path d="M148 96 Q172 86 172 62 M167 68 L172 61 L177 68" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
-      "ab_wheel": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="26" y1="100" x2="214" y2="100" stroke="var(--border)" stroke-width="2.5"/>
-      <!-- Kneeling rollout extended -->
-      <circle cx="144" cy="54" r="8" fill="var(--svg-body)"/>
-      <path d="M62 96 L84 96 L96 72 L140 62 L172 88" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Ab wheel -->
-      <circle cx="174" cy="90" r="9.5" stroke="var(--svg-equip)" stroke-width="4" fill="var(--surface)"/>
-      <!-- Core highlight -->
-      <ellipse cx="116" cy="70" rx="14" ry="5" transform="rotate(-14 116 70)" fill="var(--svg-accent)"/>
-      <!-- Forward/back arrow -->
-      <path d="M160 36 L192 36 M186 31 L193 36 L186 41 M166 31 L159 36 L166 41" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      "cable_crunch": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Floor & mat -->
+      <line x1="20" y1="108" x2="220" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <rect x="86" y="102" width="112" height="6" rx="3" fill="var(--svg-equip)"/>
+      <!-- High cable tower on left -->
+      <rect x="30" y="12" width="13" height="96" rx="3" fill="var(--svg-equip)"/>
+      <circle cx="43" cy="20" r="4.5" fill="var(--svg-accent)"/>
+      <!-- Cable going down to rope held beside head -->
+      <line x1="45" y1="22" x2="112" y2="66" stroke="var(--svg-equip)" stroke-width="2.5" stroke-dasharray="4 2"/>
+      <path d="M107 62 L117 70" stroke="var(--svg-accent)" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Ghosted upright starting torso -->
+      <path d="M150 74 L144 40" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round" stroke-dasharray="5 4" opacity="0.3"/>
+      <circle cx="143" cy="30" r="7.5" fill="var(--svg-body)" opacity="0.28"/>
+      <!-- Solid kneeling athlete crunching spine down & round -->
+      <!-- Lower legs kneeling on mat + upright thighs -->
+      <path d="M188 100 L146 100 L150 74" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Rounded crunching torso -->
+      <path d="M150 74 Q134 56 112 68" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round"/>
+      <circle cx="104" cy="76" r="8" fill="var(--svg-body)"/>
+      <!-- Hands holding rope next to temples -->
+      <path d="M126 64 L112 68" stroke="var(--svg-body)" stroke-width="5" stroke-linecap="round"/>
+      <!-- Highlighted contracting abs -->
+      <path d="M144 76 Q134 68 124 75" stroke="var(--svg-accent)" stroke-width="6" stroke-linecap="round"/>
+      <!-- Clear downward curl arrow -->
+      <path d="M124 30 Q100 36 96 58 M92 51 L96 59 L102 52" stroke="var(--svg-arrow)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="184" y="42" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">KNIEND AM SEIL</text>
+      <text x="184" y="53" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--text-muted)">RÜCKEN EINROLLEN</text>
     </svg>`,
       "military_press": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
       <line x1="40" y1="108" x2="200" y2="108" stroke="var(--border)" stroke-width="2"/>
-      <!-- Standing overhead barbell press -->
       <circle cx="120" cy="40" r="8" fill="var(--svg-body)"/>
       <path d="M108 52 L132 52 L128 80 L112 80 Z" fill="var(--svg-body)"/>
       <path d="M114 80 L112 106 M126 80 L128 106" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round"/>
-      <!-- Arms pressing overhead -->
       <path d="M105 52 L98 20 M135 52 L142 20" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
-      <!-- Barbell -->
       <line x1="68" y1="20" x2="172" y2="20" stroke="var(--svg-equip)" stroke-width="4.5" stroke-linecap="round"/>
       <rect x="64" y="12" width="10" height="16" rx="3" fill="var(--svg-equip)"/>
       <rect x="166" y="12" width="10" height="16" rx="3" fill="var(--svg-equip)"/>
-      <!-- Shoulders highlighted -->
       <circle cx="104" cy="52" r="6" fill="var(--svg-accent)"/>
       <circle cx="136" cy="52" r="6" fill="var(--svg-accent)"/>
-      <!-- Upward arrow -->
       <path d="M192 56 L192 26 M187 32 L192 25 L197 32" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
       "chest_press_2": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Seated machine chest press -->
       <rect x="70" y="34" width="10" height="54" rx="4" fill="var(--svg-equip)"/>
       <rect x="70" y="80" width="44" height="9" rx="4" fill="var(--svg-equip)"/>
       <line x1="30" y1="108" x2="210" y2="108" stroke="var(--border)" stroke-width="2"/>
-      <!-- Athlete seated -->
       <circle cx="94" cy="36" r="8" fill="var(--svg-body)"/>
       <path d="M90 46 L88 76 L122 78 L128 106" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Pressing forward -->
       <path d="M92 52 L144 52" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
       <rect x="142" y="42" width="8" height="20" rx="3" fill="var(--svg-equip)"/>
       <ellipse cx="96" cy="54" rx="8" ry="6" fill="var(--svg-accent)"/>
-      <!-- Push arrow -->
       <path d="M158 52 L184 52 M177 47 L185 52 L177 57" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
       "v_row": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Chest-supported Iso-Lateral V-Row -->
       <rect x="116" y="44" width="10" height="36" rx="4" fill="var(--svg-equip)"/>
       <rect x="132" y="80" width="42" height="9" rx="4" fill="var(--svg-equip)"/>
       <line x1="120" y1="80" x2="120" y2="108" stroke="var(--svg-equip)" stroke-width="5"/>
-      <!-- Machine lever arm -->
       <path d="M62 104 L76 54 L108 54" stroke="var(--svg-equip)" stroke-width="4.5" stroke-linecap="round"/>
-      <!-- Athlete chest against pad -->
       <circle cx="136" cy="36" r="8" fill="var(--svg-body)"/>
       <path d="M134 46 L146 78 L118 88 L112 106" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M138 50 L158 58 L108 54" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Upper back / Lat highlight -->
       <ellipse cx="143" cy="56" rx="6" ry="11" fill="var(--svg-accent)"/>
       <path d="M168 48 L194 48 M187 43 L195 48 L187 53" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
       "cable_lat_raise": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Cable tower left, low pulley -->
       <rect x="42" y="16" width="12" height="92" rx="3" fill="var(--svg-equip)"/>
       <circle cx="54" cy="92" r="4.5" fill="var(--svg-accent)"/>
-      <!-- Cable across body to right hand raised out -->
       <line x1="56" y1="92" x2="174" y2="44" stroke="var(--svg-equip)" stroke-width="2.5" stroke-dasharray="4 2"/>
-      <!-- Standing athlete -->
       <circle cx="114" cy="24" r="8.5" fill="var(--svg-body)"/>
       <path d="M100 40 L128 40 L124 74 L104 74 Z" fill="var(--svg-body)"/>
       <path d="M108 74 L106 108 M120 74 L122 108" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round"/>
-      <!-- Left hand holding tower, right arm raising sideways -->
       <path d="M100 44 L58 56" stroke="var(--svg-body)" stroke-width="5" stroke-linecap="round"/>
       <path d="M128 42 L174 44" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
       <circle cx="130" cy="42" r="6.5" fill="var(--svg-accent)"/>
-      <!-- Upward arc arrow -->
       <path d="M166 74 Q182 62 180 48 M175 53 L180 47 L185 53" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
+      "upright_row": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="108" x2="200" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <circle cx="120" cy="24" r="8.5" fill="var(--svg-body)"/>
+      <!-- V-taper torso -->
+      <path d="M102 40 L138 40 L132 74 L108 74 Z" fill="var(--svg-body)"/>
+      <path d="M112 74 L110 106 M128 74 L130 106" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round"/>
+      <!-- High Traps + Outer Delts highlighted in emerald -->
+      <path d="M104 40 L120 32 L136 40 L128 45 L112 45 Z" fill="var(--svg-accent)"/>
+      <circle cx="100" cy="42" r="6.5" fill="var(--svg-accent)"/>
+      <circle cx="140" cy="42" r="6.5" fill="var(--svg-accent)"/>
+      <!-- Wide elbows pulled high & out, hands wider than shoulder width on bar -->
+      <path d="M100 42 L74 34 L94 56" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M140 42 L166 34 L146 56" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- EZ / Cable Bar pulled to lower chest -->
+      <line x1="80" y1="56" x2="160" y2="56" stroke="var(--svg-equip)" stroke-width="4.5" stroke-linecap="round"/>
+      <rect x="74" y="49" width="8" height="14" rx="2.5" fill="var(--svg-equip)"/>
+      <rect x="158" y="49" width="8" height="14" rx="2.5" fill="var(--svg-equip)"/>
+      <!-- Upward elbow arrows -->
+      <path d="M62 56 L62 30 M57 36 L62 29 L67 36" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M178 56 L178 30 M173 36 L178 29 L183 36" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="120" y="116" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">WEITER GRIFF · ELLENBOGEN HOCH</text>
+    </svg>`,
       "reverse_fly": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Top-down view facing pad -->
       <rect x="94" y="34" width="52" height="12" rx="5" fill="var(--svg-equip)"/>
       <circle cx="120" cy="56" r="10.5" fill="var(--svg-body)"/>
       <path d="M90 60 Q120 72 150 60" stroke="var(--svg-body)" stroke-width="10" stroke-linecap="round"/>
-      <!-- Rear delts highlighted -->
       <circle cx="96" cy="65" r="6.5" fill="var(--svg-accent)"/>
       <circle cx="144" cy="65" r="6.5" fill="var(--svg-accent)"/>
-      <!-- Arms opening wide backwards -->
       <path d="M90 60 L54 64" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
       <path d="M150 60 L186 64" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
       <circle cx="54" cy="64" r="5" fill="var(--svg-equip)"/>
       <circle cx="186" cy="64" r="5" fill="var(--svg-equip)"/>
-      <!-- Outward sweep arrows -->
       <path d="M74 36 Q52 44 50 56 M46 50 L50 57 L55 51" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M166 36 Q188 44 190 56 M185 51 L190 57 L194 50" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="120" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-muted)">DRAUFSICHT · ARME NACH HINTEN ÖFFNEN</text>
     </svg>`,
       "face_pulls": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Cable tower left at face height -->
       <rect x="34" y="14" width="12" height="94" rx="3" fill="var(--svg-equip)"/>
       <line x1="46" y1="34" x2="122" y2="34" stroke="var(--svg-equip)" stroke-width="2.5" stroke-dasharray="4 2"/>
-      <!-- Rope split -->
       <path d="M114 34 L128 24 M114 34 L128 42" stroke="var(--svg-accent)" stroke-width="3.5" stroke-linecap="round"/>
-      <!-- Athlete pulling rope toward forehead -->
       <circle cx="144" cy="34" r="8" fill="var(--svg-body)"/>
       <path d="M144 44 L148 76 L138 106 M148 76 L158 106" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round"/>
       <path d="M144 48 L162 42 L128 30" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Rear delt / upper back highlight -->
       <circle cx="148" cy="48" r="6.5" fill="var(--svg-accent)"/>
-      <!-- Pull arrow -->
       <path d="M76 22 L106 22 M99 17 L107 22 L99 27" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="184" y="96" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">ZUR STIRN ZIEHEN</text>
+    </svg>`,
+      "db_shrugs": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="108" x2="200" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <circle cx="120" cy="24" r="8.5" fill="var(--svg-body)"/>
+      <path d="M102 38 L120 31 L138 38 L134 74 L106 74 Z" fill="var(--svg-body)"/>
+      <!-- High sculpted traps highlighted -->
+      <path d="M103 38 L120 29 L137 38 L128 45 L112 45 Z" fill="var(--svg-accent)"/>
+      <path d="M112 74 L110 106 M128 74 L130 106" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round"/>
+      <!-- Arms hanging at sides holding dumbbells/plates -->
+      <path d="M101 42 L95 76 M139 42 L145 76" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
+      <circle cx="93" cy="82" r="10" stroke="var(--svg-equip)" stroke-width="4" fill="var(--surface)"/>
+      <circle cx="147" cy="82" r="10" stroke="var(--svg-equip)" stroke-width="4" fill="var(--surface)"/>
+      <!-- Vertical shrug arrows -->
+      <path d="M78 52 L78 26 M73 32 L78 25 L83 32" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M162 52 L162 26 M157 32 L162 25 L167 32" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="196" y="44" text-anchor="middle" font-size="8" font-weight="700" fill="var(--svg-accent)">1–2 SEK.</text>
+      <text x="196" y="54" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--text-muted)">OBEN HALTEN</text>
     </svg>`,
       "shrugs": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
       <line x1="40" y1="108" x2="200" y2="108" stroke="var(--border)" stroke-width="2"/>
       <circle cx="120" cy="24" r="8.5" fill="var(--svg-body)"/>
-      <!-- Raised traps -->
       <path d="M102 38 L120 32 L138 38 L134 74 L106 74 Z" fill="var(--svg-body)"/>
-      <path d="M104 38 L120 31 L136 38 L128 44 L112 44 Z" fill="var(--svg-accent)"/>
+      <path d="M104 38 L120 30 L136 38 L128 45 L112 45 Z" fill="var(--svg-accent)"/>
       <path d="M112 74 L110 106 M128 74 L130 106" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round"/>
-      <!-- Straight arms holding heavy barbell -->
       <path d="M102 42 L98 76 M138 42 L142 76" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
       <line x1="68" y1="78" x2="172" y2="78" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
       <rect x="64" y="68" width="12" height="20" rx="3" fill="var(--svg-equip)"/>
       <rect x="164" y="68" width="12" height="20" rx="3" fill="var(--svg-equip)"/>
-      <!-- Vertical shrug arrows -->
       <path d="M84 48 L84 26 M79 32 L84 25 L89 32" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M156 48 L156 26 M151 32 L156 25 L161 32" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`,
       "mobility": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Mat -->
       <rect x="34" y="96" width="172" height="8" rx="4" fill="var(--svg-equip)"/>
-      <!-- Deep stretch / lunging thoracic rotation silhouette -->
       <circle cx="126" cy="38" r="8" fill="var(--svg-body)"/>
       <path d="M124 47 L116 74 L154 78 L154 94 M116 74 L82 94" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Reaching arm up -->
       <path d="M124 52 L146 22 M124 52 L114 92" stroke="var(--svg-body)" stroke-width="5" stroke-linecap="round"/>
       <circle cx="122" cy="58" r="7" fill="var(--svg-accent)" opacity="0.85"/>
       <circle cx="116" cy="74" r="7" fill="var(--svg-accent)" opacity="0.85"/>
-      <!-- Open rotation arc -->
       <path d="M164 46 Q172 28 156 18 M163 17 L155 17 L159 24" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`
     };
@@ -1518,14 +1509,14 @@
         short: 'MO',
         mini: 'Push',
         title: 'Mo · Push',
-        subtitle: 'Brust, Trizeps & 1. Reiz seitl. Schulter',
+        subtitle: 'Brust, Trizeps & Äußere Schulter (1. Reiz)',
         exercises: [
           { id: 'm1', svg: 'warmup_narrow', cat: 'Warm-up', name: 'Warm-up: Laufen + Klimmzüge (innen / eng)', sets: 1, target: '5–8 Min. + 2 Sätze', weight: 'Eigengewicht', rest: 45, focus: 'Kreislauf & Aktivierung', cue: 'Enger Untergriff (innen), locker mit 3–4 Wdh. im Tank – kein Muskelversagen.' },
           { id: 'm2', svg: 'bench_flat', cat: 'Brust', name: 'Bankdrücken (Langhantel od. Maschine)', sets: 4, target: '4 × 8–10', weight: '70 kg', rest: 120, focus: 'Gesamte Brust, Vord. Schulter, Trizeps', cue: 'Schulterblätter fest zusammenziehen, kontrolliert bis zur Brust, explosiv hoch.' },
           { id: 'm3', svg: 'bench_incline', cat: 'Obere Brust', name: 'Schrägbankdrücken (KH od. Multipresse)', sets: 3, target: '3 × 8–10', weight: '2 × 22 kg', rest: 90, focus: 'Obere Brust, Vordere Schulter', cue: 'Bank auf ~30° einstellen, Ellenbogen leicht eingedreht (~45°), tief dehnen.' },
           { id: 'm4', svg: 'dips', cat: 'Brust / Trizeps', name: 'Dips (vorgebeugt für Brust)', sets: 3, target: '3 × 10–12 / max', weight: 'Eigengewicht + 10 kg', rest: 90, focus: 'Untere/Äußere Brust, Trizeps', cue: 'Oberkörper leicht nach vorne lehnen, tief runter bis zur Brust-Dehnung.' },
           { id: 'm5', svg: 'pec_fly', cat: 'Brust Isolation', name: 'Pec Fly / Butterfly (Maschine)', sets: 3, target: '3 × 12–15', weight: '73 → 68 kg (Drop)', rest: 60, focus: 'Brust-Isolation (Dehnung)', cue: 'Brust raus, Arme leicht gebeugt halten, vorne 1 Sek. aktiv zusammendrücken.' },
-          { id: 'm6', svg: 'db_lat_raise', cat: 'Seitl. Schulter', name: 'Kurzhantel-Seitheben', sets: 3, target: '3 × 12–15', weight: '2 × 10 kg', rest: 60, focus: 'Seitl. Schulter (1. Reiz)', cue: 'Arme leicht vor der Körperlinie (~20°) bis Schulterhöhe führen, kein Schwung.' },
+          { id: 'm6', svg: 'db_lat_raise', cat: 'Äußere Schulter', name: 'Kurzhantel-Seitheben (V-Taper Fokus)', sets: 4, target: '4 × 12–15', weight: '2 × 10 kg', rest: 60, focus: 'Äußere Schulter (1. Wochenreiz)', cue: 'Arme leicht vor der Körperlinie (~20°) bis Schulterhöhe führen, kein Schwung.' },
           { id: 'm7', svg: 'triceps_overhead_rope', cat: 'Trizeps (Lang)', name: 'Trizeps Überkopf-Strecken (Seil, beidarmig)', sets: 3, target: '3 × 10–12', weight: '25 → 20 kg (Drop)', rest: 60, focus: 'Langer Trizepskopf (Masse)', cue: 'Rücken zum Turm, Kabel hüft-/brusthoch, Ellenbogen nah am Kopf fixieren & nach vorne-oben strecken.' },
           { id: 'm8', svg: 'triceps_pushdown', cat: 'Trizeps', name: 'Trizeps Pushdowns (Stange)', sets: 3, target: '3 × 10–12', weight: '36 kg', rest: 60, focus: 'Lateraler & Medialer Kopf', cue: 'Ellenbogen fest am Oberkörper parken, unten komplett durchstrecken.' }
         ]
@@ -1535,13 +1526,15 @@
         short: 'DI',
         mini: 'Pull',
         title: 'Di · Pull',
-        subtitle: 'Rücken (Breite & Tiefe) & Bizeps',
+        subtitle: 'Rücken, Hint. Schulter, Nacken (1. Reiz) & Bizeps',
         exercises: [
-          { id: 't1', svg: 'warmup_wide', cat: 'Warm-up', name: 'Warm-up: Laufen + Klimmzüge (außen / breit)', sets: 1, target: '5 Min. + 2 Sätze', weight: 'Eigengewicht', rest: 45, focus: 'Puls & Lat-Aktivierung', cue: 'Breiter Obergriff (außen), 2 lockere Aktivierungs-Sätze als Warm-up für die Arbeitssätze.' },
-          { id: 't2', svg: 'pullups', cat: 'Lat / Breite', name: 'Klimmzüge (breit/mittel, volle ROM)', sets: 3, target: '3 × max', weight: 'Eigengewicht + 10 kg', rest: 120, focus: 'Latissimus, Oberer Rücken', cue: 'Unten komplett aushängen, Brust Richtung Stange ziehen, kontrolliert ablassen.' },
+          { id: 't1', svg: 'warmup_run_shoulder', cat: 'Warm-up', name: 'Warm-up: Laufen + Schulter-Aktivierung', sets: 1, target: '5 Min. + 2 Sätze', weight: 'Miniband', rest: 45, focus: 'Puls & Rotatoren (vor Klimmzügen)', cue: '5 Min. einlaufen + 2 lockere Sätze Band Pull-Aparts (keine doppelten Klimmzüge mehr!).' },
+          { id: 't2', svg: 'pullups', cat: 'Lat / Breite', name: 'Klimmzüge (außen / breit, volle ROM)', sets: 3, target: '3 × max', weight: 'Eigengewicht + 10 kg', rest: 120, focus: 'Latissimus (V-Breite), Oberer Rücken', cue: 'Erst 1 lockerer Ramp-up-Satz ohne Gewicht, dann 3 schwere Sätze breit aushängen & hoch.' },
           { id: 't3', svg: 'seated_row', cat: 'Rückentiefe', name: 'Rudern am Seilzug (enger Griff, schwer)', sets: 4, target: '4 × 8–10', weight: '90 kg', rest: 120, focus: 'Mittlerer Rücken, Trapez, Lat', cue: 'Aufrecht bleiben, Schulterblätter vorne dehnen und hinten sauber zusammenziehen.' },
-          { id: 't4', svg: 'single_lat_pulldown', cat: 'Lat Unilateral', name: 'Latziehen, Arme einzeln (Seilzug & Bank)', sets: 3, target: '3 × 10–12', weight: '40 → 36 kg (pro Seite)', rest: 90, focus: 'Lat-Isolation (unilateral)', cue: 'Ellenbogen in einer Linie nah am Körper Richtung Hüfte nach unten ziehen.' },
+          { id: 't4', svg: 'single_lat_pulldown', cat: 'Lat Unilateral', name: 'Latziehen, Arme einzeln (Seilzug & Flachbank)', sets: 3, target: '3 × 10–12', weight: '40 → 36 kg (pro Seite)', rest: 90, focus: 'Lat-Isolation (unilateral)', cue: 'Auf Flachbank vor dem Turm sitzen, Ellenbogen eng in Richtung Hüfte ziehen.' },
           { id: 't5', svg: 'pullover', cat: 'Lat Dehnung', name: 'Überzüge (Kabelzug od. Kurzhantel)', sets: 3, target: '3 × 12–15', weight: '40 kg', rest: 60, focus: 'Latissimus, Serratus', cue: 'Hüfte leicht nach hinten, fast gestreckte Arme im großen Bogen bis zu den Oberschenkeln ziehen.' },
+          { id: 't8', svg: 'reverse_fly', cat: 'Hint. Schulter', name: 'Reverse Flys (Maschine)', sets: 3, target: '3 × 12–15', weight: '50–58 kg', rest: 60, focus: 'Hintere Schulter (1. Reiz), Rhomboiden', cue: 'Griffe im weiten Bogen nach außen drücken – baut 3D-Schultertiefe.' },
+          { id: 't9', svg: 'db_shrugs', cat: 'Hoher Nacken', name: 'Kurzhantel- / Scheiben-Shrugs (1. Nacken-Reiz)', sets: 3, target: '3 × 12–15', weight: '2 × 25 kg', rest: 60, focus: 'Oberer Trapez (Hoher Nacken)', cue: 'Arme leicht abgewinkelt neben dem Körper, Schultern hoch zu den Ohren ziehen & 1–2 Sek. halten.' },
           { id: 't6', svg: 'biceps_curl', cat: 'Bizeps', name: 'Bizeps Curls (SZ-Stange od. Maschine)', sets: 3, target: '3 × 8–10', weight: '30 kg', rest: 60, focus: 'Bizeps Brachii (Masse)', cue: 'Ellenbogen ruhig an der Seite lassen, 2–3 Sek. kontrolliert absenken.' },
           { id: 't7', svg: 'hammer_curl', cat: 'Brachialis', name: 'Hammer Curls (Kurzhantel)', sets: 3, target: '3 × 10–12 / max', weight: '2 × 14 kg', rest: 60, focus: 'Brachialis, Unterarme', cue: 'Neutralgriff (Daumen nach oben) sauber halten – baut Armdicke & Unterarmmasse.' }
         ]
@@ -1556,28 +1549,28 @@
           { id: 'w1', svg: 'warmup_narrow', cat: 'Warm-up', name: 'Warm-up: Laufen + Klimmzüge (innen / eng)', sets: 1, target: '5–8 Min. + 2 Sätze', weight: 'Eigengewicht', rest: 45, focus: 'Durchblutung & Aktivierung', cue: 'Locker einlaufen + 2 lockere Sätze enge Klimmzüge (innen) + kurz Hüfte öffnen.' },
           { id: 'w2', svg: 'hack_squat', cat: 'Quadrizeps', name: 'Kniebeugen (Hackenschmidt / Maschine)', sets: 4, target: '4 × 8–10', weight: '60 kg', rest: 120, focus: 'Quadrizeps, Gluteus', cue: 'Füße schulterbreit tief auf der Platte, Knie voll beugen für maximalen Quad-Reiz.' },
           { id: 'w3', svg: 'rdl', cat: 'Hintere Kette', name: 'Rumänisches Kreuzheben / RDL (LH od. KH)', sets: 3, target: '3 × 8–10', weight: '60 kg', rest: 120, focus: 'Hamstrings, Gluteus, unt. Rücken', cue: 'Rücken gerade, Knie minimal gebeugt, Hüfte weit nach hinten schieben bis Dehnung im Beinbeuger.' },
-          { id: 'w4', svg: 'leg_curl', cat: 'Hamstrings', name: 'Beinbeuger liegend/sitzend (Leg Curls)', sets: 3, target: '3 × 10–12', weight: '50 kg', rest: 90, focus: 'Beinbizeps-Isolation', cue: 'Hüfte fest ins Polster drücken, voll beugen und langsam wieder strecken.' },
+          { id: 'w4', svg: 'leg_curl', cat: 'Hamstrings', name: 'Beinbeuger sitzend/liegend (Leg Curls)', sets: 3, target: '3 × 10–12', weight: '50 kg', rest: 90, focus: 'Beinbizeps-Isolation', cue: 'Sitzend noch besserer Dehnungsreiz: Ferse kräftig nach hinten-unten ziehen, langsam zurück.' },
           { id: 'w5', svg: 'lunges', cat: 'Beine / Glutes', name: 'Ausfallschritte (Kurzhanteln)', sets: 3, target: '3 × 10 pro Bein', weight: '20 kg', rest: 90, focus: 'Gluteus, Quads, Core', cue: 'Großer kontrollierter Schritt, hinteres Knie sanft Richtung Boden, über Ferse hochdrücken.' },
-          { id: 'w6', svg: 'calf_raise', cat: 'Waden', name: 'Wadenheben (stehend od. sitzend)', sets: 4, target: '4 × 15–20', weight: '50 kg', rest: 60, focus: 'Waden (Gastrocnemius/Soleus)', cue: 'Unten 1–2 Sek. voll dehnen (kein Federn!), oben komplett auf die Zehenspitzen.' },
-          { id: 'w7', svg: 'leg_raise', cat: 'Core', name: 'Hängendes Beinheben / Cable Crunches', sets: 3, target: '3 × 12–15', weight: 'Eigengewicht / 30 kg', rest: 60, focus: 'Gerader Bauchmuskel', cue: 'Becken aktiv nach oben einrollen (nicht nur Beine schwingen).' },
-          { id: 'w8', svg: 'ab_wheel', cat: 'Core', name: 'Ab-Wheel Rollouts (od. Plank)', sets: 3, target: '3 × 10–15 / 60s', weight: 'Eigengewicht', rest: 60, focus: 'Tiefer Core, Rumpf', cue: 'Gesäß & Bauch fest anspannen, kein Hohlkreuz – nur so weit vorrollen wie stabil.' }
+          { id: 'w6', svg: 'calf_raise', cat: 'Waden', name: 'Wadenheben (stehend od. sitzend)', sets: 4, target: '4 × 15–20', weight: '50 kg', rest: 60, focus: 'Waden (Gastrocnemius/Soleus)', cue: 'Auf Stufe stehen: Ferse unten 1–2 Sek. tief dehnen (kein Federn!), dann voll auf Zehenspitzen hoch.' },
+          { id: 'w7', svg: 'leg_raise', cat: 'Core (Unten)', name: 'Hängendes Beinheben (od. im Stütz)', sets: 3, target: '3 × 12–15', weight: 'Eigengewicht', rest: 60, focus: 'Gerader Bauch (von unten)', cue: 'Becken aktiv nach oben einrollen statt nur Beine zu schwingen.' },
+          { id: 'w8', svg: 'cable_crunch', cat: 'Core (Schwer)', name: 'Cable Crunches (kniend am Seilzug)', sets: 3, target: '3 × 12–15', weight: '35 kg', rest: 60, focus: 'Gerader Bauch (progressiv ladbar)', cue: 'Seil neben den Schläfen fixieren, Hüfte still halten und Brustbein Richtung Knie einrollen.' }
         ]
       },
       {
         id: 'thu',
         short: 'DO',
         mini: 'Upper',
-        title: 'Do · Upper',
-        subtitle: 'Schultern, Nacken & 2. Oberkörper-Reiz',
+        title: 'Do · Upper (V-Taper)',
+        subtitle: 'Äußere Schultern, Hoher Nacken & 2. Oberkörper-Reiz',
         exercises: [
           { id: 'th1', svg: 'warmup_wide', cat: 'Warm-up', name: 'Warm-up: Laufen + Klimmzüge (außen / breit)', sets: 1, target: '5 Min. + 2 Sätze', weight: 'Eigengewicht', rest: 45, focus: 'Puls & Schulter-Aktivierung', cue: 'Breiter Obergriff (außen), 2 lockere Sätze zur Schulterblatt-Aktivierung vor Military Press.' },
           { id: 'th2', svg: 'military_press', cat: 'Schultern', name: 'Military Press (Langhantel)', sets: 3, target: '3 × 8–10', weight: '40 kg', rest: 120, focus: 'Vord. & Seitl. Schulter, Trizeps', cue: 'Bauch & Po fest anspannen, Hantel eng am Gesicht vorbei gerade über Kopf drücken.' },
           { id: 'th3', svg: 'chest_press_2', cat: '2. Brust-Reiz', name: 'Brustpresse od. KH-Schrägbankdrücken', sets: 3, target: '3 × 10–12', weight: '60 kg', rest: 90, focus: 'Brust (2. Reiz) & Trizeps', cue: 'Saubere Technik, volle Dehnung, konstanter Muskelzug ohne Gelenk-Stress.' },
           { id: 'th4', svg: 'v_row', cat: '2. Rücken-Reiz', name: 'V-Row / Iso-Lateral Rudern', sets: 3, target: '3 × 10–12', weight: '60 kg', rest: 90, focus: 'Oberer Rücken, Lat (2. Reiz)', cue: 'Brust fest am Polster, Ellenbogen nach hinten ziehen, hinten kurz halten.' },
-          { id: 'th5', svg: 'cable_lat_raise', cat: 'Seitl. Schulter', name: 'Seitheben am Kabelzug (einseitig)', sets: 4, target: '4 × 12–15', weight: '10 kg', rest: 60, focus: 'Seitl. Schulter (2. Reiz)', cue: 'Kabel ganz unten (oder handgelenkshoch), Arm aus der Dehnung seitlich hochführen.' },
-          { id: 'th6', svg: 'reverse_fly', cat: 'Hint. Schulter', name: 'Reverse Flys (Maschine)', sets: 3, target: '3 × 12–15', weight: '50–58 kg', rest: 60, focus: 'Hintere Schulter, Rhomboiden', cue: 'Nicht nach hinten ziehen, sondern Griffe im weiten Bogen nach außen drücken.' },
-          { id: 'th7', svg: 'face_pulls', cat: 'Hint. Schulter', name: 'Face Pulls (Seilzug)', sets: 3, target: '3 × 15', weight: '40 kg', rest: 60, focus: 'Hintere Schulter, Rotatoren', cue: 'Seil Richtung Stirn ziehen und dabei die Hände nach außen rotieren (Daumen nach hinten).' },
-          { id: 'th8', svg: 'shrugs', cat: 'Nacken', name: 'Nackenheben / Shrugs (LH od. KH)', sets: 3, target: '3 × 12–15', weight: '120 kg', rest: 60, focus: 'Oberer Trapez (Nacken)', cue: 'Schultern gerade hoch Richtung Ohren ziehen, 1 Sek. oben halten – nicht kreisen!' },
+          { id: 'th5', svg: 'cable_lat_raise', cat: 'Äußere Schulter', name: 'Seitheben am Kabelzug (einseitig)', sets: 4, target: '4 × 12–15', weight: '10 kg', rest: 60, focus: 'Äußere Schulter (2. Reiz für Breite)', cue: 'Kabel ganz unten (oder handgelenkshoch), Arm aus der Dehnung seitlich hochführen.' },
+          { id: 'th10', svg: 'upright_row', cat: 'V-Taper Kombi', name: 'Aufrechtes Rudern / Upright Row (weiter Griff)', sets: 3, target: '3 × 10–12', weight: '30 kg', rest: 60, focus: 'Äußere Schulter + Hoher Nacken', cue: 'SZ-Stange od. Seil etwas breiter als schulterbreit greifen, Ellenbogen hoch bis Brusthöhe (schulterfreundlich!).' },
+          { id: 'th7', svg: 'face_pulls', cat: 'Hint. Schulter', name: 'Face Pulls (Seilzug)', sets: 3, target: '3 × 15', weight: '40 kg', rest: 60, focus: 'Hintere Schulter (2. Reiz) & Trapez', cue: 'Seil Richtung Stirn ziehen und Hände nach außen rotieren (Daumen nach hinten).' },
+          { id: 'th8', svg: 'shrugs', cat: 'Hoher Nacken', name: 'Nackenheben / Shrugs (Langhantel, schwer)', sets: 4, target: '4 × 10–12', weight: '120 kg', rest: 60, focus: 'Oberer Trapez (2. Nacken-Reiz)', cue: 'Schultern gerade hoch Richtung Ohren ziehen, 1 Sek. oben halten – nicht kreisen!' },
           { id: 'th9', svg: 'biceps_curl', cat: '2. Bizeps-Reiz', name: 'Bizeps Curls (SZ-Stange od. Maschine)', sets: 3, target: '3 × 10–12', weight: '30 kg', rest: 60, focus: 'Bizeps (2. Wochenreiz)', cue: 'Nach 48h Pause sauberer zweiter Wachstumsreiz, volle Streckung unten.' }
         ]
       },
@@ -1628,19 +1621,26 @@
     function loadState() {
       const base = createInitialState();
       try {
-        // Migrate saved weights/notes smoothly from v2 if v3 not yet initialized
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('gym_plan_v2_focus_state');
+        const isV4 = Boolean(localStorage.getItem(STORAGE_KEY));
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('gym_plan_v3_visual_state') || localStorage.getItem('gym_plan_v2_focus_state');
         if (!raw) return base;
         const parsed = JSON.parse(raw);
         const mergedWeights = { ...base.weights, ...(parsed.weights || {}) };
-        // If migrating from v2, update m7 default only if still on old single-arm weight "13 → 8 kg (Dropsatz)"
-        if (!localStorage.getItem(STORAGE_KEY) && mergedWeights.m7 && mergedWeights.m7.includes('13 → 8')) {
-          mergedWeights.m7 = base.weights.m7;
+        if (!isV4) {
+          // Apply new exercise defaults for modified slots during v3 -> v4 upgrade
+          mergedWeights.t1 = base.weights.t1;
+          mergedWeights.w7 = base.weights.w7;
+          mergedWeights.w8 = base.weights.w8;
+          if (parsed.weights && parsed.weights.th6) mergedWeights.t8 = parsed.weights.th6; // Carry over Reverse Fly weight to Tuesday
         }
-        // Reset m1/t1/w1/th1 weight if migrated from old Miniband text
-        if (!localStorage.getItem(STORAGE_KEY)) {
-          ['m1', 't1', 'w1', 'th1'].forEach(id => { mergedWeights[id] = 'Eigengewicht'; });
-        }
+        // Always ensure setsDone array length matches current DEFAULT_PLAN set count!
+        const mergedSetsDone = { ...base.setsDone };
+        DEFAULT_PLAN.forEach(day => {
+          day.exercises.forEach(ex => {
+            const saved = parsed.setsDone && Array.isArray(parsed.setsDone[ex.id]) ? parsed.setsDone[ex.id] : [];
+            mergedSetsDone[ex.id] = Array.from({ length: ex.sets }, (_, idx) => Boolean(saved[idx]));
+          });
+        });
         const safeTab = parsed.activeTab === 'overview' ? 'overview' : 'workout';
         return {
           ...base,
@@ -1648,7 +1648,7 @@
           activeTab: safeTab,
           weights: mergedWeights,
           notes: { ...base.notes, ...(parsed.notes || {}) },
-          setsDone: { ...base.setsDone, ...(parsed.setsDone || {}) },
+          setsDone: mergedSetsDone,
           activeExerciseByDay: Array.isArray(parsed.activeExerciseByDay) && parsed.activeExerciseByDay.length === 5
             ? parsed.activeExerciseByDay
             : base.activeExerciseByDay

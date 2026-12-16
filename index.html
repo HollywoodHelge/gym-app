@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#173B3B" id="metaThemeColor" />
+  <meta name="theme-color" content="#09090B" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Gym Plan" />
@@ -16,53 +16,55 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FAF7F0;
-      --surface: #FFFFFF;
-      --surface-alt: #F3EFE6;
-      --border: #E6DFD1;
-      --text: #162626;
-      --text-muted: #5C6E6E;
-      --petrol: #173B3B;
-      --petrol-soft: #E3EFEF;
-      --petrol-soft-text: #144040;
-      --green: #1B7A43;
-      --green-soft: #E3F5EA;
-      --amber: #B45309;
+      /* Concrete, Chalk & Competition Orange (Light) */
+      --bg: #ECEAE4;
+      --surface: #F9F8F5;
+      --surface-alt: #E2DFD6;
+      --border: #CFCBC0;
+      --text: #111114;
+      --text-muted: #565660;
+      --petrol: #E63B00;
+      --petrol-soft: #FFE4D6;
+      --petrol-soft-text: #B52B00;
+      --green: #15803D;
+      --green-soft: #DCFCE7;
+      --amber: #C25900;
       --amber-soft: #FEF3C7;
-      --danger: #B91C1C;
+      --danger: #DC2626;
       --danger-soft: #FEE2E2;
-      --shadow: 0 8px 24px rgba(23, 59, 59, 0.07);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+      --shadow: 0 8px 24px rgba(17, 17, 20, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --svg-body: #1C3838;
-      --svg-equip: #8A9999;
-      --svg-accent: #10B981;
-      --svg-arrow: #0F766E;
+      --svg-body: #141417;
+      --svg-equip: #7A7A86;
+      --svg-accent: #E63B00;
+      --svg-arrow: #141417;
     }
 
     [data-theme="dark"] {
-      --bg: #0D1414;
-      --surface: #152020;
-      --surface-alt: #1C2B2B;
-      --border: #263A3A;
-      --text: #F4F1EA;
-      --text-muted: #93A9A9;
-      --petrol: #2AA69A;
-      --petrol-soft: #1B3838;
-      --petrol-soft-text: #8AE3D9;
-      --green: #22A058;
-      --green-soft: #133523;
-      --amber: #F59E0B;
-      --amber-soft: #36280E;
-      --danger: #F87171;
-      --danger-soft: #3A1616;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      --svg-body: #E2ECEC;
-      --svg-equip: #647B7B;
-      --svg-accent: #34D399;
-      --svg-arrow: #2DD4BF;
+      /* Raw Iron, Rubber Floor, Competition Orange & Acid Volt (Dark) */
+      --bg: #09090B;
+      --surface: #131317;
+      --surface-alt: #1C1C22;
+      --border: #2C2C35;
+      --text: #F4F4F0;
+      --text-muted: #92929F;
+      --petrol: #FF4D00;
+      --petrol-soft: #2D150B;
+      --petrol-soft-text: #FF7D45;
+      --green: #B8FF2C;
+      --green-soft: #16240B;
+      --amber: #FFB800;
+      --amber-soft: #2E2208;
+      --danger: #FF453A;
+      --danger-soft: #311214;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+      --svg-body: #F2F2EE;
+      --svg-equip: #6E6E7C;
+      --svg-accent: #FF550D;
+      --svg-arrow: #B8FF2C;
     }
 
     * {
@@ -184,13 +186,15 @@
     .day-pill.active {
       background: var(--petrol);
       border-color: var(--petrol);
-      color: rgba(255,255,255,0.85);
+      color: rgba(255,255,255,0.88);
     }
-    [data-theme="dark"] .day-pill.active { color: #091716; }
+    [data-theme="dark"] .day-pill.active { color: #09090B; }
     .day-pill.active .d-short { color: #FFFFFF; }
-    [data-theme="dark"] .day-pill.active .d-short { color: #091716; }
-    .day-pill.active .d-bar { background: rgba(255,255,255,0.6); }
-    .day-pill.active.done .d-bar { background: #6EE7B7; }
+    [data-theme="dark"] .day-pill.active .d-short { color: #09090B; }
+    .day-pill.active .d-bar { background: rgba(255,255,255,0.65); }
+    [data-theme="dark"] .day-pill.active .d-bar { background: rgba(9,9,11,0.45); }
+    .day-pill.active.done .d-bar { background: #B8FF2C; }
+    [data-theme="dark"] .day-pill.active.done .d-bar { background: #09090B; }
 
     /* MAIN CONTENT */
     .main-content {
@@ -243,7 +247,7 @@
     }
     .step-chip.done { background: var(--green-soft); border-color: var(--green); color: var(--green); }
     .step-chip.current { background: var(--petrol); border-color: var(--petrol); color: #FFFFFF; }
-    [data-theme="dark"] .step-chip.current { color: #091716; }
+    [data-theme="dark"] .step-chip.current { color: #09090B; }
 
     /* HERO FOCUS CARD */
     .focus-card {
@@ -437,9 +441,14 @@
       background: var(--green);
       border-color: var(--green);
       color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(27, 122, 67, 0.25);
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.26);
     }
-    .set-btn.checked .s-num { color: rgba(255,255,255,0.85); }
+    .set-btn.checked .s-num { color: rgba(255,255,255,0.88); }
+    [data-theme="dark"] .set-btn.checked {
+      color: #09090B;
+      box-shadow: 0 4px 14px rgba(184, 255, 44, 0.28);
+    }
+    [data-theme="dark"] .set-btn.checked .s-num { color: rgba(9,9,11,0.75); }
 
     .single-done-btn {
       width: 100%;
@@ -458,6 +467,7 @@
       gap: 8px;
     }
     .single-done-btn.checked { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+    [data-theme="dark"] .single-done-btn.checked { color: #09090B; }
 
     /* COMPACT NOTE */
     .note-toggle {
@@ -517,20 +527,22 @@
     }
     .nav-action-btn:disabled { opacity: 0.4; cursor: default; }
     .nav-action-btn.primary { background: var(--petrol); border-color: var(--petrol); color: #FFFFFF; }
-    [data-theme="dark"] .nav-action-btn.primary { color: #091716; }
+    [data-theme="dark"] .nav-action-btn.primary { color: #09090B; }
     .nav-action-btn.primary.ready-next { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+    [data-theme="dark"] .nav-action-btn.primary.ready-next { color: #09090B; }
 
     /* COMBINED PLAN + WEEK VIEW */
     .week-strip-card {
-      background: var(--petrol);
-      color: #FFFFFF;
+      background: #141417;
+      color: #F4F4F0;
+      border: 1.5px solid #2C2C35;
       border-radius: var(--radius-md);
       padding: 13px 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    [data-theme="dark"] .week-strip-card { background: #173B3B; color: #F4F1EA; }
+    [data-theme="dark"] .week-strip-card { background: #16161B; color: #F4F4F0; border-color: #2C2C35; }
 
     .week-strip-top {
       display: flex;
@@ -539,19 +551,19 @@
       gap: 8px;
     }
     .week-strip-top strong { font-size: 13.5px; font-weight: 800; }
-    .week-strip-top span { font-size: 12.5px; font-weight: 800; color: #6EE7B7; }
+    .week-strip-top span { font-size: 12.5px; font-weight: 800; color: #B8FF2C; }
 
     .progress-track {
       width: 100%;
       height: 7px;
       border-radius: 99px;
-      background: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.14);
       overflow: hidden;
     }
     .progress-fill {
       height: 100%;
       border-radius: 99px;
-      background: #6EE7B7;
+      background: linear-gradient(90deg, #FF4D00, #B8FF2C);
       transition: width 0.25s ease;
     }
 
@@ -648,6 +660,7 @@
       cursor: pointer;
     }
     .compact-check.checked { background: var(--green); border-color: var(--green); color: #FFFFFF; font-size: 16px; }
+    [data-theme="dark"] .compact-check.checked { color: #09090B; }
 
     /* COLLAPSIBLE SETTINGS */
     details.settings-accordion {
@@ -704,6 +717,7 @@
     }
     .switch.on { background: var(--green); }
     .switch.on::after { transform: translateX(18px); }
+    [data-theme="dark"] .switch.on::after { background: #09090B; }
 
     .btn-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .util-btn {
@@ -719,7 +733,7 @@
     }
     .util-btn.full { grid-column: 1 / -1; }
     .util-btn.primary { background: var(--petrol); border-color: var(--petrol); color: #FFFFFF; }
-    [data-theme="dark"] .util-btn.primary { color: #091716; }
+    [data-theme="dark"] .util-btn.primary { color: #09090B; }
     .util-btn.danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
 
     /* BOTTOM DOCK (SLIM TIMER + 2 TABS) */
@@ -738,8 +752,9 @@
     }
 
     .timer-strip {
-      background: #142E2E;
-      color: #FAF7F0;
+      background: #111114;
+      color: #F4F4F0;
+      border-top: 2px solid #FF4D00;
       padding: 7px 12px;
       display: flex;
       align-items: center;
@@ -754,7 +769,7 @@
       bottom: 0;
       left: 0;
       height: 3px;
-      background: #4ADE80;
+      background: #B8FF2C;
       width: 0%;
       transition: width 0.25s linear;
     }
@@ -764,14 +779,15 @@
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       min-width: 68px;
+      color: #FF6320;
     }
-    .timer-readout.finished { color: #4ADE80; }
+    .timer-readout.finished { color: #B8FF2C; }
 
     .timer-btns { display: flex; gap: 5px; align-items: center; }
     .t-btn {
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.1);
-      color: #FAF7F0;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: #F4F4F0;
       border-radius: 8px;
       padding: 5px 9px;
       font-family: inherit;
@@ -819,8 +835,9 @@
       top: 14px;
       left: 50%;
       transform: translateX(-50%) translateY(-80px);
-      background: #142E2E;
-      color: #FFFFFF;
+      background: #141417;
+      color: #F4F4F0;
+      border: 1px solid #FF4D00;
       padding: 9px 16px;
       border-radius: 99px;
       font-size: 12px;
@@ -920,7 +937,7 @@
             <span class="target-pill" id="cardTarget">4 × 8–10</span>
           </div>
 
-          <div class="weight-controls">
+          <div class="weight-controls" id="weightControls">
             <button class="step-wt-btn" id="wtMinus" type="button">−2,5</button>
             <input class="weight-input" id="wtInput" type="text" inputmode="text" autocomplete="off" />
             <button class="step-wt-btn" id="wtPlus" type="button">+2,5</button>
@@ -1536,7 +1553,7 @@
         title: 'Mo · Push',
         subtitle: 'Brust, Äußere Schulter & Trizeps (19 Sätze)',
         exercises: [
-          { id: 'm1', svg: 'warmup_narrow', cat: 'Warm-up', name: 'Warm-up: Laufen + Klimmzüge (innen / eng)', sets: 1, deloadSets: 1, target: '5 Min. + 2 locker', weight: 'Eigengewicht', rest: 45, focus: 'Kreislauf & Aktivierung', cue: 'Enger Untergriff (innen), wirklich locker mit 4–5 Wdh. im Tank – schont die Ellenbogensehnen!' },
+          { id: 'm1', svg: 'warmup_narrow', cat: 'Warm-up', name: 'Warm-up: Rudern/Laufen + Band Pull-Aparts + Klimmzüge', sets: 1, deloadSets: 1, target: '5 Min. + 2 locker', weight: '', noWeight: true, rest: 45, focus: 'Kreislauf & Aktivierung', cue: '5 Min. Rudern/Laufen + 2 lockere Sätze Band Pull-Aparts + Klimmzüge im engen Untergriff (innen, 4–5 RIR – schont die Ellenbogensehnen).' },
           { id: 'm2', svg: 'bench_flat', cat: 'Brust', name: 'Bankdrücken (Langhantel od. Maschine)', sets: 4, deloadSets: 2, target: '4 × 8–10 (RIR 1–2)', weight: '70 kg', rest: 120, focus: 'Gesamte Brust, Vord. Schulter, Trizeps', cue: 'Schulterblätter fest zusammenziehen, kontrolliert bis zur Brust, explosiv hoch.' },
           { id: 'm3', svg: 'bench_incline', cat: 'Obere Brust', name: 'Schrägbankdrücken (KH od. Multipresse)', sets: 3, deloadSets: 2, target: '3 × 8–10 (RIR 1–2)', weight: '2 × 22 kg', rest: 90, focus: 'Obere Brust, Vordere Schulter', cue: 'Bank auf ~30° einstellen, Ellenbogen leicht eingedreht (~45°), tief dehnen.' },
           { id: 'm5', svg: 'pec_fly', cat: 'Brust Isolation', name: 'Pec Fly / Butterfly (Maschine)', sets: 3, deloadSets: 2, target: '3 × 10–12 (RIR 0–1)', weight: '73 → 68 kg (Drop)', rest: 60, focus: 'Brust-Isolation (Adduktion & Dehnung)', cue: 'Brust raus, Arme leicht gebeugt, vorne 1 Sek. aktiv drücken – letzter Satz ans Limit.' },
@@ -1552,7 +1569,7 @@
         title: 'Di · Pull',
         subtitle: 'Rücken, Hint. Schulter, Nacken & Bizeps (20 Sätze)',
         exercises: [
-          { id: 't1', svg: 'warmup_run_shoulder', cat: 'Warm-up', name: 'Warm-up: Laufen + Schulter-Aktivierung', sets: 1, deloadSets: 1, target: '5 Min. + 2 locker', weight: 'Miniband', rest: 45, focus: 'Puls & Rotatoren (vor Klimmzügen)', cue: '5 Min. einlaufen + 2 lockere Sätze Band Pull-Aparts, dann 1 Ramp-up-Satz Klimmzüge.' },
+          { id: 't1', svg: 'warmup_run_shoulder', cat: 'Warm-up', name: 'Warm-up: Rudern/Laufen + Band Pull-Aparts + Klimmzüge', sets: 1, deloadSets: 1, target: '5 Min. + 2 locker', weight: '', noWeight: true, rest: 45, focus: 'Puls & Rotatoren (vor Klimmzügen)', cue: '5 Min. Rudern/Laufen + 2 lockere Sätze Band Pull-Aparts + 1–2 lockere Ramp-up-Sätze Klimmzüge vor dem Arbeitssatz.' },
           { id: 't2', svg: 'pullups', cat: 'Lat / Breite', name: 'Klimmzüge (außen / breit, volle ROM)', sets: 3, deloadSets: 2, target: '3 × 6–10 (RIR 1–2)', weight: 'Eigengewicht + 10 kg', rest: 120, focus: 'Latissimus (V-Breite), Oberer Rücken', cue: 'Satz 1–2 mit 1–2 Wdh. Reserve, erst Satz 3 bis max. Unten komplett aushängen.' },
           { id: 't3', svg: 'seated_row', cat: 'Rückentiefe', name: 'Rudern am Seilzug (enger Griff, schwer)', sets: 3, deloadSets: 2, target: '3 × 8–10 (RIR 1–2)', weight: '90 kg', rest: 120, focus: 'Mittlerer Rücken, Trapez, Lat', cue: 'Aufrecht bleiben, Schulterblätter vorne voll dehnen und hinten sauber zusammenziehen.' },
           { id: 't4', svg: 'single_lat_pulldown', cat: 'Lat Unilateral', name: 'Latziehen, Arme einzeln (Seilzug & Flachbank)', sets: 3, deloadSets: 2, target: '3 × 10–12 (RIR 0–1)', weight: '40 → 36 kg (pro Seite)', rest: 90, focus: 'Tiefer Lat (volle Dehnung)', cue: 'Auf Flachbank vor dem Turm sitzen, Ellenbogen eng Richtung Hüfte ziehen.' },
@@ -1569,7 +1586,7 @@
         title: 'Mi · Beine & Core',
         subtitle: 'Quads, Hamstrings, Waden & Core (20 Sätze)',
         exercises: [
-          { id: 'w1', svg: 'warmup_narrow', cat: 'Warm-up', name: 'Warm-up: Laufen + Klimmzüge (innen / eng)', sets: 1, deloadSets: 1, target: '5 Min. + 2 locker', weight: 'Eigengewicht', rest: 45, focus: 'Durchblutung & Aktivierung', cue: 'Locker einlaufen + 2 lockere Sätze enge Klimmzüge (4–5 RIR) + kurz Hüfte öffnen.' },
+          { id: 'w1', svg: 'warmup_narrow', cat: 'Warm-up', name: 'Warm-up: Rudern/Laufen + Band Pull-Aparts + Klimmzüge', sets: 1, deloadSets: 1, target: '5 Min. + 2 locker', weight: '', noWeight: true, rest: 45, focus: 'Durchblutung & Aktivierung', cue: '5 Min. Rudern/Laufen + 2 lockere Sätze Band Pull-Aparts + 2 lockere Sätze enge Klimmzüge (4–5 RIR) + kurz Hüfte öffnen.' },
           { id: 'w2', svg: 'hack_squat', cat: 'Quadrizeps', name: 'Kniebeugen (Hackenschmidt / Maschine)', sets: 4, deloadSets: 2, target: '4 × 8–10 (RIR 1–2)', weight: '60 kg', rest: 120, focus: 'Quadrizeps, Gluteus', cue: 'Füße schulterbreit tief auf der Platte, Knie voll beugen für maximalen Quad-Reiz.' },
           { id: 'w3', svg: 'rdl', cat: 'Hintere Kette', name: 'Rumänisches Kreuzheben / RDL (LH od. KH)', sets: 3, deloadSets: 2, target: '3 × 8–10 (RIR 1–2)', weight: '60 kg', rest: 120, focus: 'Hamstrings, Gluteus, unt. Rücken', cue: 'Zughilfen nutzen! Rücken gerade, Hüfte weit nach hinten schieben bis Dehnung im Beinbeuger.' },
           { id: 'w4', svg: 'leg_curl', cat: 'Hamstrings', name: 'Beinbeuger sitzend (Leg Curls)', sets: 3, deloadSets: 2, target: '3 × 10–12 (RIR 0–1)', weight: '50 kg', rest: 90, focus: 'Beinbizeps (sitzend = mehr Wachstum)', cue: 'Sitzend schlägt liegend (Studien): Ferse kräftig nach hinten-unten ziehen, langsam zurück.' },
@@ -1586,7 +1603,7 @@
         title: 'Do · Upper (V-Taper)',
         subtitle: 'Schultern, Nacken & 2. Oberkörper-Reiz (22 Sätze)',
         exercises: [
-          { id: 'th1', svg: 'warmup_wide', cat: 'Warm-up', name: 'Warm-up: Laufen + Klimmzüge (außen / breit)', sets: 1, deloadSets: 1, target: '5 Min. + 2 locker', weight: 'Eigengewicht', rest: 45, focus: 'Puls & Schulter-Aktivierung', cue: 'Breiter Obergriff (außen), 2 ganz lockere Sätze (4–5 RIR) zur Aktivierung.' },
+          { id: 'th1', svg: 'warmup_wide', cat: 'Warm-up', name: 'Warm-up: Rudern/Laufen + Band Pull-Aparts + Klimmzüge', sets: 1, deloadSets: 1, target: '5 Min. + 2 locker', weight: '', noWeight: true, rest: 45, focus: 'Puls & Schulter-Aktivierung', cue: '5 Min. Rudern/Laufen + 2 lockere Sätze Band Pull-Aparts + 2 lockere Sätze breite Klimmzüge (außen, 4–5 RIR) zur Aktivierung.' },
           { id: 'th2', svg: 'military_press', cat: 'Schultern', name: 'Military Press (sitzend od. stehend)', sets: 3, deloadSets: 2, target: '3 × 8–10 (RIR 1–2)', weight: '40 kg', rest: 120, focus: 'Vord. & Seitl. Schulter, Trizeps', cue: 'Tipp: Sitzend an steiler Lehne schont den vom Mittwoch (RDL) müden unteren Rücken!' },
           { id: 'm4', svg: 'dips', cat: '2. Brust/Trizeps', name: 'Dips (vorgebeugt, 2. Brust- & Trizeps-Reiz)', sets: 3, deloadSets: 2, target: '3 × 8–10 (RIR 1–2)', weight: 'Eigengewicht + 10 kg', rest: 90, focus: 'Untere Brust & Trizeps (2. Reiz)', cue: 'Perfekte Kombi für Do: Oberkörper leicht vorlehnen, tief dehnen, Satz 1–2 mit 1–2 RIR.' },
           { id: 'th4', svg: 'v_row', cat: '2. Rücken-Reiz', name: 'V-Row / Iso-Lateral Rudern (brustgestützt)', sets: 3, deloadSets: 2, target: '3 × 10–12 (RIR 0–1)', weight: '60 kg', rest: 90, focus: 'Oberer Rücken, Lat (2. Reiz)', cue: 'Brust fest am Polster (null Stress für unteren Rücken), Ellenbogen zurück & kurz halten.' },
@@ -1644,7 +1661,7 @@
         activeDayIndex: getDefaultDayIndex(),
         activeExerciseByDay: [0, 0, 0, 0, 0],
         activeTab: 'workout',
-        darkMode: false,
+        darkMode: true,
         autoTimer: true,
         deloadMode: false,
         weights,
@@ -1841,7 +1858,7 @@
       document.getElementById('autoTimerSwitch').classList.toggle('on', state.autoTimer);
       document.getElementById('deloadSwitch').classList.toggle('on', Boolean(state.deloadMode));
       document.getElementById('deloadBanner').classList.toggle('active', Boolean(state.deloadMode));
-      document.getElementById('metaThemeColor').setAttribute('content', state.darkMode ? '#0D1414' : '#173B3B');
+      document.getElementById('metaThemeColor').setAttribute('content', state.darkMode ? '#09090B' : '#141417');
     }
 
     let modalConfirmCb = null;
@@ -1931,7 +1948,13 @@
       document.getElementById('cardTitle').textContent = ex.name;
       document.getElementById('cardFocus').textContent = ex.focus;
       document.getElementById('cardTarget').textContent = getEffectiveTarget(ex);
-      document.getElementById('wtInput').value = state.weights[ex.id] ?? ex.weight;
+      const wtControls = document.getElementById('weightControls');
+      if (ex.noWeight) {
+        wtControls.style.display = 'none';
+      } else {
+        wtControls.style.display = '';
+        document.getElementById('wtInput').value = state.weights[ex.id] ?? ex.weight;
+      }
 
       // Sets
       const setsContainer = document.getElementById('setsContainer');
@@ -2058,7 +2081,7 @@
           <div class="compact-name">${ex.name}</div>
           <div class="compact-sub">
             <span class="mini-tag">${getEffectiveTarget(ex)}</span>
-            <span>${state.weights[ex.id] ?? ex.weight}</span>
+            ${ex.noWeight ? '' : `<span>${state.weights[ex.id] ?? ex.weight}</span>`}
           </div>
         `;
 
@@ -2147,6 +2170,7 @@
 
       document.getElementById('wtMinus').addEventListener('click', () => {
         const ex = getCurrentEx();
+        if (ex.noWeight) return;
         state.weights[ex.id] = adjustWeightString(state.weights[ex.id] ?? ex.weight, -2.5);
         vibrate(15);
         saveState();
@@ -2154,6 +2178,7 @@
       });
       document.getElementById('wtPlus').addEventListener('click', () => {
         const ex = getCurrentEx();
+        if (ex.noWeight) return;
         state.weights[ex.id] = adjustWeightString(state.weights[ex.id] ?? ex.weight, 2.5);
         vibrate(15);
         saveState();
@@ -2161,6 +2186,7 @@
       });
       document.getElementById('wtInput').addEventListener('input', (e) => {
         const ex = getCurrentEx();
+        if (ex.noWeight) return;
         state.weights[ex.id] = e.target.value;
         saveState();
         renderCombinedOverview();

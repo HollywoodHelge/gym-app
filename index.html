@@ -204,6 +204,22 @@
     .view { display: none; flex-direction: column; gap: 10px; }
     .view.active { display: flex; }
 
+    
+    /* DELOAD BANNER (only visible when Deload Mode ON) */
+    .deload-banner {
+      display: none;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+    .deload-banner.active { display: block; }
+
     /* STEPPER STRIP */
     .stepper-strip {
       display: flex;
@@ -881,6 +897,7 @@
     </header>
 
     <main class="main-content">
+      <div class="deload-banner" id="deloadBanner">🧘 DELOAD-WOCHE AKTIV · Sätze halbiert · ~70 % Gewicht · RIR 3–4</div>
       <!-- TAB 1: WORKOUT FOCUS MODE -->
       <section class="view active" id="view-workout">
         <div class="stepper-strip" id="stepperStrip"></div>
@@ -943,8 +960,8 @@
             <div class="progress-fill" id="weekProgressFill" style="width:0%"></div>
           </div>
           <div class="week-strip-sub">
-            <span id="weekTasksStat">0 / 33 Aufgaben</span>
-            <span id="weekSetsStat">0 / 93 Sätze</span>
+            <span id="weekTasksStat">0 / 32 Aufgaben</span>
+            <span id="weekSetsStat">0 / 86 Sätze</span>
           </div>
         </div>
 
@@ -961,6 +978,14 @@
             <span style="font-size:11px; color:var(--text-muted);">▾</span>
           </summary>
           <div class="settings-body">
+            <div class="toggle-row">
+              <div class="toggle-text">
+                <strong>Deload-Woche (Woche 9)</strong>
+                <span>Halbiert Sätze automatisch (~70 % Gewicht, Gewichte bleiben)</span>
+              </div>
+              <button class="switch" id="deloadSwitch" type="button" aria-label="Deload-Modus"></button>
+            </div>
+
             <div class="toggle-row">
               <div class="toggle-text">
                 <strong>Auto-Pausen-Timer</strong>
@@ -1018,7 +1043,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'gym_plan_v4_vtaper_state';
+    const STORAGE_KEY = 'gym_plan_v5_lean_state';
 
     const EXERCISE_SVGS = {
       "warmup_narrow": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1509,16 +1534,15 @@
         short: 'MO',
         mini: 'Push',
         title: 'Mo · Push',
-        subtitle: 'Brust, Trizeps & Äußere Schulter (1. Reiz)',
+        subtitle: 'Brust, Äußere Schulter & Trizeps (19 Sätze)',
         exercises: [
-          { id: 'm1', svg: 'warmup_narrow', cat: 'Warm-up', name: 'Warm-up: Laufen + Klimmzüge (innen / eng)', sets: 1, target: '5–8 Min. + 2 Sätze', weight: 'Eigengewicht', rest: 45, focus: 'Kreislauf & Aktivierung', cue: 'Enger Untergriff (innen), locker mit 3–4 Wdh. im Tank – kein Muskelversagen.' },
-          { id: 'm2', svg: 'bench_flat', cat: 'Brust', name: 'Bankdrücken (Langhantel od. Maschine)', sets: 4, target: '4 × 8–10', weight: '70 kg', rest: 120, focus: 'Gesamte Brust, Vord. Schulter, Trizeps', cue: 'Schulterblätter fest zusammenziehen, kontrolliert bis zur Brust, explosiv hoch.' },
-          { id: 'm3', svg: 'bench_incline', cat: 'Obere Brust', name: 'Schrägbankdrücken (KH od. Multipresse)', sets: 3, target: '3 × 8–10', weight: '2 × 22 kg', rest: 90, focus: 'Obere Brust, Vordere Schulter', cue: 'Bank auf ~30° einstellen, Ellenbogen leicht eingedreht (~45°), tief dehnen.' },
-          { id: 'm4', svg: 'dips', cat: 'Brust / Trizeps', name: 'Dips (vorgebeugt für Brust)', sets: 3, target: '3 × 10–12 / max', weight: 'Eigengewicht + 10 kg', rest: 90, focus: 'Untere/Äußere Brust, Trizeps', cue: 'Oberkörper leicht nach vorne lehnen, tief runter bis zur Brust-Dehnung.' },
-          { id: 'm5', svg: 'pec_fly', cat: 'Brust Isolation', name: 'Pec Fly / Butterfly (Maschine)', sets: 3, target: '3 × 12–15', weight: '73 → 68 kg (Drop)', rest: 60, focus: 'Brust-Isolation (Dehnung)', cue: 'Brust raus, Arme leicht gebeugt halten, vorne 1 Sek. aktiv zusammendrücken.' },
-          { id: 'm6', svg: 'db_lat_raise', cat: 'Äußere Schulter', name: 'Kurzhantel-Seitheben (V-Taper Fokus)', sets: 4, target: '4 × 12–15', weight: '2 × 10 kg', rest: 60, focus: 'Äußere Schulter (1. Wochenreiz)', cue: 'Arme leicht vor der Körperlinie (~20°) bis Schulterhöhe führen, kein Schwung.' },
-          { id: 'm7', svg: 'triceps_overhead_rope', cat: 'Trizeps (Lang)', name: 'Trizeps Überkopf-Strecken (Seil, beidarmig)', sets: 3, target: '3 × 10–12', weight: '25 → 20 kg (Drop)', rest: 60, focus: 'Langer Trizepskopf (Masse)', cue: 'Rücken zum Turm, Kabel hüft-/brusthoch, Ellenbogen nah am Kopf fixieren & nach vorne-oben strecken.' },
-          { id: 'm8', svg: 'triceps_pushdown', cat: 'Trizeps', name: 'Trizeps Pushdowns (Stange)', sets: 3, target: '3 × 10–12', weight: '36 kg', rest: 60, focus: 'Lateraler & Medialer Kopf', cue: 'Ellenbogen fest am Oberkörper parken, unten komplett durchstrecken.' }
+          { id: 'm1', svg: 'warmup_narrow', cat: 'Warm-up', name: 'Warm-up: Laufen + Klimmzüge (innen / eng)', sets: 1, deloadSets: 1, target: '5 Min. + 2 locker', weight: 'Eigengewicht', rest: 45, focus: 'Kreislauf & Aktivierung', cue: 'Enger Untergriff (innen), wirklich locker mit 4–5 Wdh. im Tank – schont die Ellenbogensehnen!' },
+          { id: 'm2', svg: 'bench_flat', cat: 'Brust', name: 'Bankdrücken (Langhantel od. Maschine)', sets: 4, deloadSets: 2, target: '4 × 8–10 (RIR 1–2)', weight: '70 kg', rest: 120, focus: 'Gesamte Brust, Vord. Schulter, Trizeps', cue: 'Schulterblätter fest zusammenziehen, kontrolliert bis zur Brust, explosiv hoch.' },
+          { id: 'm3', svg: 'bench_incline', cat: 'Obere Brust', name: 'Schrägbankdrücken (KH od. Multipresse)', sets: 3, deloadSets: 2, target: '3 × 8–10 (RIR 1–2)', weight: '2 × 22 kg', rest: 90, focus: 'Obere Brust, Vordere Schulter', cue: 'Bank auf ~30° einstellen, Ellenbogen leicht eingedreht (~45°), tief dehnen.' },
+          { id: 'm5', svg: 'pec_fly', cat: 'Brust Isolation', name: 'Pec Fly / Butterfly (Maschine)', sets: 3, deloadSets: 2, target: '3 × 10–12 (RIR 0–1)', weight: '73 → 68 kg (Drop)', rest: 60, focus: 'Brust-Isolation (Adduktion & Dehnung)', cue: 'Brust raus, Arme leicht gebeugt, vorne 1 Sek. aktiv drücken – letzter Satz ans Limit.' },
+          { id: 'm6', svg: 'db_lat_raise', cat: 'Äußere Schulter', name: 'Kurzhantel-Seitheben (V-Taper Fokus)', sets: 4, deloadSets: 2, target: '4 × 12–15 (RIR 0–1)', weight: '2 × 10 kg', rest: 60, focus: 'Äußere Schulter (1. Wochenreiz)', cue: 'Arme leicht vor der Körperlinie (~20°) bis Schulterhöhe führen, kein Schwung.' },
+          { id: 'm7', svg: 'triceps_overhead_rope', cat: 'Trizeps (Lang)', name: 'Trizeps Überkopf-Strecken (Seil, beidarmig)', sets: 3, deloadSets: 2, target: '3 × 10–12 (RIR 0–1)', weight: '25 → 20 kg (Drop)', rest: 60, focus: 'Langer Trizepskopf (maximale Dehnung)', cue: 'Rücken zum Turm, Kabel hüft-/brusthoch, Ellenbogen nah am Kopf fixieren & nach vorne-oben strecken.' },
+          { id: 'm8', svg: 'triceps_pushdown', cat: 'Trizeps', name: 'Trizeps Pushdowns (Stange)', sets: 2, deloadSets: 1, target: '2 × 10–12 (RIR 0–1)', weight: '36 kg', rest: 60, focus: 'Lateraler & Medialer Kopf (Finisher)', cue: '2 maximale Sätze reichen nach Bankdrücken & Überkopf: Ellenbogen fixieren, voll durchstrecken.' }
         ]
       },
       {
@@ -1526,17 +1550,16 @@
         short: 'DI',
         mini: 'Pull',
         title: 'Di · Pull',
-        subtitle: 'Rücken, Hint. Schulter, Nacken (1. Reiz) & Bizeps',
+        subtitle: 'Rücken, Hint. Schulter, Nacken & Bizeps (20 Sätze)',
         exercises: [
-          { id: 't1', svg: 'warmup_run_shoulder', cat: 'Warm-up', name: 'Warm-up: Laufen + Schulter-Aktivierung', sets: 1, target: '5 Min. + 2 Sätze', weight: 'Miniband', rest: 45, focus: 'Puls & Rotatoren (vor Klimmzügen)', cue: '5 Min. einlaufen + 2 lockere Sätze Band Pull-Aparts (keine doppelten Klimmzüge mehr!).' },
-          { id: 't2', svg: 'pullups', cat: 'Lat / Breite', name: 'Klimmzüge (außen / breit, volle ROM)', sets: 3, target: '3 × max', weight: 'Eigengewicht + 10 kg', rest: 120, focus: 'Latissimus (V-Breite), Oberer Rücken', cue: 'Erst 1 lockerer Ramp-up-Satz ohne Gewicht, dann 3 schwere Sätze breit aushängen & hoch.' },
-          { id: 't3', svg: 'seated_row', cat: 'Rückentiefe', name: 'Rudern am Seilzug (enger Griff, schwer)', sets: 4, target: '4 × 8–10', weight: '90 kg', rest: 120, focus: 'Mittlerer Rücken, Trapez, Lat', cue: 'Aufrecht bleiben, Schulterblätter vorne dehnen und hinten sauber zusammenziehen.' },
-          { id: 't4', svg: 'single_lat_pulldown', cat: 'Lat Unilateral', name: 'Latziehen, Arme einzeln (Seilzug & Flachbank)', sets: 3, target: '3 × 10–12', weight: '40 → 36 kg (pro Seite)', rest: 90, focus: 'Lat-Isolation (unilateral)', cue: 'Auf Flachbank vor dem Turm sitzen, Ellenbogen eng in Richtung Hüfte ziehen.' },
-          { id: 't5', svg: 'pullover', cat: 'Lat Dehnung', name: 'Überzüge (Kabelzug od. Kurzhantel)', sets: 3, target: '3 × 12–15', weight: '40 kg', rest: 60, focus: 'Latissimus, Serratus', cue: 'Hüfte leicht nach hinten, fast gestreckte Arme im großen Bogen bis zu den Oberschenkeln ziehen.' },
-          { id: 't8', svg: 'reverse_fly', cat: 'Hint. Schulter', name: 'Reverse Flys (Maschine)', sets: 3, target: '3 × 12–15', weight: '50–58 kg', rest: 60, focus: 'Hintere Schulter (1. Reiz), Rhomboiden', cue: 'Griffe im weiten Bogen nach außen drücken – baut 3D-Schultertiefe.' },
-          { id: 't9', svg: 'db_shrugs', cat: 'Hoher Nacken', name: 'Kurzhantel- / Scheiben-Shrugs (1. Nacken-Reiz)', sets: 3, target: '3 × 12–15', weight: '2 × 25 kg', rest: 60, focus: 'Oberer Trapez (Hoher Nacken)', cue: 'Arme leicht abgewinkelt neben dem Körper, Schultern hoch zu den Ohren ziehen & 1–2 Sek. halten.' },
-          { id: 't6', svg: 'biceps_curl', cat: 'Bizeps', name: 'Bizeps Curls (SZ-Stange od. Maschine)', sets: 3, target: '3 × 8–10', weight: '30 kg', rest: 60, focus: 'Bizeps Brachii (Masse)', cue: 'Ellenbogen ruhig an der Seite lassen, 2–3 Sek. kontrolliert absenken.' },
-          { id: 't7', svg: 'hammer_curl', cat: 'Brachialis', name: 'Hammer Curls (Kurzhantel)', sets: 3, target: '3 × 10–12 / max', weight: '2 × 14 kg', rest: 60, focus: 'Brachialis, Unterarme', cue: 'Neutralgriff (Daumen nach oben) sauber halten – baut Armdicke & Unterarmmasse.' }
+          { id: 't1', svg: 'warmup_run_shoulder', cat: 'Warm-up', name: 'Warm-up: Laufen + Schulter-Aktivierung', sets: 1, deloadSets: 1, target: '5 Min. + 2 locker', weight: 'Miniband', rest: 45, focus: 'Puls & Rotatoren (vor Klimmzügen)', cue: '5 Min. einlaufen + 2 lockere Sätze Band Pull-Aparts, dann 1 Ramp-up-Satz Klimmzüge.' },
+          { id: 't2', svg: 'pullups', cat: 'Lat / Breite', name: 'Klimmzüge (außen / breit, volle ROM)', sets: 3, deloadSets: 2, target: '3 × 6–10 (RIR 1–2)', weight: 'Eigengewicht + 10 kg', rest: 120, focus: 'Latissimus (V-Breite), Oberer Rücken', cue: 'Satz 1–2 mit 1–2 Wdh. Reserve, erst Satz 3 bis max. Unten komplett aushängen.' },
+          { id: 't3', svg: 'seated_row', cat: 'Rückentiefe', name: 'Rudern am Seilzug (enger Griff, schwer)', sets: 3, deloadSets: 2, target: '3 × 8–10 (RIR 1–2)', weight: '90 kg', rest: 120, focus: 'Mittlerer Rücken, Trapez, Lat', cue: 'Aufrecht bleiben, Schulterblätter vorne voll dehnen und hinten sauber zusammenziehen.' },
+          { id: 't4', svg: 'single_lat_pulldown', cat: 'Lat Unilateral', name: 'Latziehen, Arme einzeln (Seilzug & Flachbank)', sets: 3, deloadSets: 2, target: '3 × 10–12 (RIR 0–1)', weight: '40 → 36 kg (pro Seite)', rest: 90, focus: 'Tiefer Lat (volle Dehnung)', cue: 'Auf Flachbank vor dem Turm sitzen, Ellenbogen eng Richtung Hüfte ziehen.' },
+          { id: 't8', svg: 'reverse_fly', cat: 'Hint. Schulter', name: 'Reverse Flys (Maschine)', sets: 3, deloadSets: 2, target: '3 × 12–15 (RIR 0–1)', weight: '50–58 kg', rest: 60, focus: 'Hintere Schulter (1. Reiz), Rhomboiden', cue: 'Griffe im weiten Bogen nach außen drücken – baut 3D-Schultertiefe.' },
+          { id: 't9', svg: 'db_shrugs', cat: 'Hoher Nacken', name: 'Kurzhantel- / Scheiben-Shrugs (1. Nacken-Reiz)', sets: 3, deloadSets: 2, target: '3 × 12–15 (RIR 0–1)', weight: '2 × 25 kg', rest: 60, focus: 'Oberer Trapez (Hoher Nacken)', cue: 'Tipp: Zughilfen nutzen, Schultern hoch zu den Ohren ziehen & oben 1–2 Sek. halten.' },
+          { id: 't6', svg: 'biceps_curl', cat: 'Bizeps', name: 'Bizeps Curls (SZ-Stange od. Maschine)', sets: 3, deloadSets: 2, target: '3 × 8–10 (RIR 0–1)', weight: '30 kg', rest: 60, focus: 'Bizeps Brachii (Masse)', cue: 'Ellenbogen ruhig an der Seite lassen, 2–3 Sek. kontrolliert absenken.' },
+          { id: 't7', svg: 'hammer_curl', cat: 'Brachialis', name: 'Hammer Curls (Kurzhantel)', sets: 2, deloadSets: 1, target: '2 × 10–12 (RIR 0–1)', weight: '2 × 14 kg', rest: 60, focus: 'Brachialis, Unterarme (Finisher)', cue: '2 harte Finisher-Sätze im Neutralgriff (Daumen nach oben) – null Junk Volume.' }
         ]
       },
       {
@@ -1544,16 +1567,16 @@
         short: 'MI',
         mini: 'Beine',
         title: 'Mi · Beine & Core',
-        subtitle: 'Quads, Hamstrings, Glutes, Waden & Core',
+        subtitle: 'Quads, Hamstrings, Waden & Core (20 Sätze)',
         exercises: [
-          { id: 'w1', svg: 'warmup_narrow', cat: 'Warm-up', name: 'Warm-up: Laufen + Klimmzüge (innen / eng)', sets: 1, target: '5–8 Min. + 2 Sätze', weight: 'Eigengewicht', rest: 45, focus: 'Durchblutung & Aktivierung', cue: 'Locker einlaufen + 2 lockere Sätze enge Klimmzüge (innen) + kurz Hüfte öffnen.' },
-          { id: 'w2', svg: 'hack_squat', cat: 'Quadrizeps', name: 'Kniebeugen (Hackenschmidt / Maschine)', sets: 4, target: '4 × 8–10', weight: '60 kg', rest: 120, focus: 'Quadrizeps, Gluteus', cue: 'Füße schulterbreit tief auf der Platte, Knie voll beugen für maximalen Quad-Reiz.' },
-          { id: 'w3', svg: 'rdl', cat: 'Hintere Kette', name: 'Rumänisches Kreuzheben / RDL (LH od. KH)', sets: 3, target: '3 × 8–10', weight: '60 kg', rest: 120, focus: 'Hamstrings, Gluteus, unt. Rücken', cue: 'Rücken gerade, Knie minimal gebeugt, Hüfte weit nach hinten schieben bis Dehnung im Beinbeuger.' },
-          { id: 'w4', svg: 'leg_curl', cat: 'Hamstrings', name: 'Beinbeuger sitzend/liegend (Leg Curls)', sets: 3, target: '3 × 10–12', weight: '50 kg', rest: 90, focus: 'Beinbizeps-Isolation', cue: 'Sitzend noch besserer Dehnungsreiz: Ferse kräftig nach hinten-unten ziehen, langsam zurück.' },
-          { id: 'w5', svg: 'lunges', cat: 'Beine / Glutes', name: 'Ausfallschritte (Kurzhanteln)', sets: 3, target: '3 × 10 pro Bein', weight: '20 kg', rest: 90, focus: 'Gluteus, Quads, Core', cue: 'Großer kontrollierter Schritt, hinteres Knie sanft Richtung Boden, über Ferse hochdrücken.' },
-          { id: 'w6', svg: 'calf_raise', cat: 'Waden', name: 'Wadenheben (stehend od. sitzend)', sets: 4, target: '4 × 15–20', weight: '50 kg', rest: 60, focus: 'Waden (Gastrocnemius/Soleus)', cue: 'Auf Stufe stehen: Ferse unten 1–2 Sek. tief dehnen (kein Federn!), dann voll auf Zehenspitzen hoch.' },
-          { id: 'w7', svg: 'leg_raise', cat: 'Core (Unten)', name: 'Hängendes Beinheben (od. im Stütz)', sets: 3, target: '3 × 12–15', weight: 'Eigengewicht', rest: 60, focus: 'Gerader Bauch (von unten)', cue: 'Becken aktiv nach oben einrollen statt nur Beine zu schwingen.' },
-          { id: 'w8', svg: 'cable_crunch', cat: 'Core (Schwer)', name: 'Cable Crunches (kniend am Seilzug)', sets: 3, target: '3 × 12–15', weight: '35 kg', rest: 60, focus: 'Gerader Bauch (progressiv ladbar)', cue: 'Seil neben den Schläfen fixieren, Hüfte still halten und Brustbein Richtung Knie einrollen.' }
+          { id: 'w1', svg: 'warmup_narrow', cat: 'Warm-up', name: 'Warm-up: Laufen + Klimmzüge (innen / eng)', sets: 1, deloadSets: 1, target: '5 Min. + 2 locker', weight: 'Eigengewicht', rest: 45, focus: 'Durchblutung & Aktivierung', cue: 'Locker einlaufen + 2 lockere Sätze enge Klimmzüge (4–5 RIR) + kurz Hüfte öffnen.' },
+          { id: 'w2', svg: 'hack_squat', cat: 'Quadrizeps', name: 'Kniebeugen (Hackenschmidt / Maschine)', sets: 4, deloadSets: 2, target: '4 × 8–10 (RIR 1–2)', weight: '60 kg', rest: 120, focus: 'Quadrizeps, Gluteus', cue: 'Füße schulterbreit tief auf der Platte, Knie voll beugen für maximalen Quad-Reiz.' },
+          { id: 'w3', svg: 'rdl', cat: 'Hintere Kette', name: 'Rumänisches Kreuzheben / RDL (LH od. KH)', sets: 3, deloadSets: 2, target: '3 × 8–10 (RIR 1–2)', weight: '60 kg', rest: 120, focus: 'Hamstrings, Gluteus, unt. Rücken', cue: 'Zughilfen nutzen! Rücken gerade, Hüfte weit nach hinten schieben bis Dehnung im Beinbeuger.' },
+          { id: 'w4', svg: 'leg_curl', cat: 'Hamstrings', name: 'Beinbeuger sitzend (Leg Curls)', sets: 3, deloadSets: 2, target: '3 × 10–12 (RIR 0–1)', weight: '50 kg', rest: 90, focus: 'Beinbizeps (sitzend = mehr Wachstum)', cue: 'Sitzend schlägt liegend (Studien): Ferse kräftig nach hinten-unten ziehen, langsam zurück.' },
+          { id: 'w5', svg: 'lunges', cat: 'Beine / Glutes', name: 'Ausfallschritte (Kurzhanteln)', sets: 2, deloadSets: 1, target: '2 × 10 pro Bein (RIR 1)', weight: '2 × 10 kg (20 kg ges.)', rest: 90, focus: 'Gluteus, Quads, Core', cue: '2 knackige Sätze pro Bein reichen nach Hackenschmidt & RDL völlig – sauber über Ferse drücken.' },
+          { id: 'w6', svg: 'calf_raise', cat: 'Waden', name: 'Wadenheben (stehend od. sitzend)', sets: 3, deloadSets: 2, target: '3 × 12–15 (RIR 0–1)', weight: '50 kg', rest: 60, focus: 'Waden (Dehnung unten entscheidend)', cue: 'Auf Stufe stehen: Ferse unten 1–2 Sek. tief dehnen (kein Federn!), dann voll hoch.' },
+          { id: 'w7', svg: 'leg_raise', cat: 'Core (Unten)', name: 'Hängendes Beinheben (od. im Stütz)', sets: 2, deloadSets: 1, target: '2 × 12–15 (RIR 0–1)', weight: 'Eigengewicht', rest: 60, focus: 'Gerader Bauch (von unten)', cue: 'Becken aktiv nach oben einrollen statt nur Beine zu schwingen.' },
+          { id: 'w8', svg: 'cable_crunch', cat: 'Core (Schwer)', name: 'Cable Crunches (kniend am Seilzug)', sets: 3, deloadSets: 2, target: '3 × 12–15 (RIR 0–1)', weight: '35 kg', rest: 60, focus: 'Gerader Bauch (progressiv ladbar)', cue: 'Seil neben den Schläfen fixieren, Hüfte still halten und Brustbein Richtung Knie einrollen.' }
         ]
       },
       {
@@ -1561,17 +1584,16 @@
         short: 'DO',
         mini: 'Upper',
         title: 'Do · Upper (V-Taper)',
-        subtitle: 'Äußere Schultern, Hoher Nacken & 2. Oberkörper-Reiz',
+        subtitle: 'Schultern, Nacken & 2. Oberkörper-Reiz (22 Sätze)',
         exercises: [
-          { id: 'th1', svg: 'warmup_wide', cat: 'Warm-up', name: 'Warm-up: Laufen + Klimmzüge (außen / breit)', sets: 1, target: '5 Min. + 2 Sätze', weight: 'Eigengewicht', rest: 45, focus: 'Puls & Schulter-Aktivierung', cue: 'Breiter Obergriff (außen), 2 lockere Sätze zur Schulterblatt-Aktivierung vor Military Press.' },
-          { id: 'th2', svg: 'military_press', cat: 'Schultern', name: 'Military Press (Langhantel)', sets: 3, target: '3 × 8–10', weight: '40 kg', rest: 120, focus: 'Vord. & Seitl. Schulter, Trizeps', cue: 'Bauch & Po fest anspannen, Hantel eng am Gesicht vorbei gerade über Kopf drücken.' },
-          { id: 'th3', svg: 'chest_press_2', cat: '2. Brust-Reiz', name: 'Brustpresse od. KH-Schrägbankdrücken', sets: 3, target: '3 × 10–12', weight: '60 kg', rest: 90, focus: 'Brust (2. Reiz) & Trizeps', cue: 'Saubere Technik, volle Dehnung, konstanter Muskelzug ohne Gelenk-Stress.' },
-          { id: 'th4', svg: 'v_row', cat: '2. Rücken-Reiz', name: 'V-Row / Iso-Lateral Rudern', sets: 3, target: '3 × 10–12', weight: '60 kg', rest: 90, focus: 'Oberer Rücken, Lat (2. Reiz)', cue: 'Brust fest am Polster, Ellenbogen nach hinten ziehen, hinten kurz halten.' },
-          { id: 'th5', svg: 'cable_lat_raise', cat: 'Äußere Schulter', name: 'Seitheben am Kabelzug (einseitig)', sets: 4, target: '4 × 12–15', weight: '10 kg', rest: 60, focus: 'Äußere Schulter (2. Reiz für Breite)', cue: 'Kabel ganz unten (oder handgelenkshoch), Arm aus der Dehnung seitlich hochführen.' },
-          { id: 'th10', svg: 'upright_row', cat: 'V-Taper Kombi', name: 'Aufrechtes Rudern / Upright Row (weiter Griff)', sets: 3, target: '3 × 10–12', weight: '30 kg', rest: 60, focus: 'Äußere Schulter + Hoher Nacken', cue: 'SZ-Stange od. Seil etwas breiter als schulterbreit greifen, Ellenbogen hoch bis Brusthöhe (schulterfreundlich!).' },
-          { id: 'th7', svg: 'face_pulls', cat: 'Hint. Schulter', name: 'Face Pulls (Seilzug)', sets: 3, target: '3 × 15', weight: '40 kg', rest: 60, focus: 'Hintere Schulter (2. Reiz) & Trapez', cue: 'Seil Richtung Stirn ziehen und Hände nach außen rotieren (Daumen nach hinten).' },
-          { id: 'th8', svg: 'shrugs', cat: 'Hoher Nacken', name: 'Nackenheben / Shrugs (Langhantel, schwer)', sets: 4, target: '4 × 10–12', weight: '120 kg', rest: 60, focus: 'Oberer Trapez (2. Nacken-Reiz)', cue: 'Schultern gerade hoch Richtung Ohren ziehen, 1 Sek. oben halten – nicht kreisen!' },
-          { id: 'th9', svg: 'biceps_curl', cat: '2. Bizeps-Reiz', name: 'Bizeps Curls (SZ-Stange od. Maschine)', sets: 3, target: '3 × 10–12', weight: '30 kg', rest: 60, focus: 'Bizeps (2. Wochenreiz)', cue: 'Nach 48h Pause sauberer zweiter Wachstumsreiz, volle Streckung unten.' }
+          { id: 'th1', svg: 'warmup_wide', cat: 'Warm-up', name: 'Warm-up: Laufen + Klimmzüge (außen / breit)', sets: 1, deloadSets: 1, target: '5 Min. + 2 locker', weight: 'Eigengewicht', rest: 45, focus: 'Puls & Schulter-Aktivierung', cue: 'Breiter Obergriff (außen), 2 ganz lockere Sätze (4–5 RIR) zur Aktivierung.' },
+          { id: 'th2', svg: 'military_press', cat: 'Schultern', name: 'Military Press (sitzend od. stehend)', sets: 3, deloadSets: 2, target: '3 × 8–10 (RIR 1–2)', weight: '40 kg', rest: 120, focus: 'Vord. & Seitl. Schulter, Trizeps', cue: 'Tipp: Sitzend an steiler Lehne schont den vom Mittwoch (RDL) müden unteren Rücken!' },
+          { id: 'm4', svg: 'dips', cat: '2. Brust/Trizeps', name: 'Dips (vorgebeugt, 2. Brust- & Trizeps-Reiz)', sets: 3, deloadSets: 2, target: '3 × 8–10 (RIR 1–2)', weight: 'Eigengewicht + 10 kg', rest: 90, focus: 'Untere Brust & Trizeps (2. Reiz)', cue: 'Perfekte Kombi für Do: Oberkörper leicht vorlehnen, tief dehnen, Satz 1–2 mit 1–2 RIR.' },
+          { id: 'th4', svg: 'v_row', cat: '2. Rücken-Reiz', name: 'V-Row / Iso-Lateral Rudern (brustgestützt)', sets: 3, deloadSets: 2, target: '3 × 10–12 (RIR 0–1)', weight: '60 kg', rest: 90, focus: 'Oberer Rücken, Lat (2. Reiz)', cue: 'Brust fest am Polster (null Stress für unteren Rücken), Ellenbogen zurück & kurz halten.' },
+          { id: 'th5', svg: 'cable_lat_raise', cat: 'Äußere Schulter', name: 'Seitheben am Kabelzug (einseitig)', sets: 4, deloadSets: 2, target: '4 × 12–15 (RIR 0–1)', weight: '10 kg', rest: 60, focus: 'Äußere Schulter (2. Reiz für Breite)', cue: 'Kabel ganz unten/handgelenkshoch, Arm aus der Dehnung sauber seitlich hochführen.' },
+          { id: 'th7', svg: 'face_pulls', cat: 'Hint. Schulter', name: 'Face Pulls (Seilzug)', sets: 3, deloadSets: 2, target: '3 × 15 (RIR 1)', weight: '40 kg', rest: 60, focus: 'Hintere Schulter (2. Reiz) & Trapez', cue: 'Seil Richtung Stirn ziehen und Hände nach außen rotieren (Daumen nach hinten).' },
+          { id: 'th8', svg: 'shrugs', cat: 'Hoher Nacken', name: 'Nackenheben / Shrugs (Langhantel, schwer)', sets: 3, deloadSets: 2, target: '3 × 10–12 (RIR 0–1)', weight: '120 kg', rest: 60, focus: 'Oberer Trapez (2. Nacken-Reiz)', cue: 'Mit Zughilfen! Schultern gerade hoch zu den Ohren, 1–2 Sek. halten – nicht kreisen!' },
+          { id: 'th9', svg: 'biceps_curl', cat: '2. Bizeps-Reiz', name: 'Bizeps Curls (SZ-Stange od. Maschine)', sets: 3, deloadSets: 2, target: '3 × 10–12 (RIR 0–1)', weight: '30 kg', rest: 60, focus: 'Bizeps (2. Wochenreiz)', cue: 'Nach 48h Pause sauberer zweiter Wachstumsreiz, volle Streckung unten.' }
         ]
       },
       {
@@ -1581,10 +1603,22 @@
         title: 'WE · Mobility',
         subtitle: 'Eigener Mobility-Plan',
         exercises: [
-          { id: 'we1', svg: 'mobility', cat: 'Mobility', name: 'Mobility', sets: 1, target: 'Eigener Plan', weight: 'Eigengewicht', rest: 0, focus: 'Eigener Mobility-Plan', cue: 'Dein eigenes Wochenend-Programm für Hüfte, BWS & Schultern.' }
+          { id: 'we1', svg: 'mobility', cat: 'Mobility', name: 'Mobility', sets: 1, deloadSets: 1, target: 'Eigener Plan', weight: 'Eigengewicht', rest: 0, focus: 'Eigener Mobility-Plan', cue: 'Dein eigenes Wochenend-Programm für Hüfte, BWS & Schultern.' }
         ]
       }
     ];
+
+    function getEffectiveSets(ex) {
+      return state && state.deloadMode ? (ex.deloadSets || 1) : ex.sets;
+    }
+
+    function getEffectiveTarget(ex) {
+      if (state && state.deloadMode && ex.sets > 1) {
+        const ds = ex.deloadSets || 1;
+        return `${ds} × locker (~70 % · RIR 3–4)`;
+      }
+      return ex.target;
+    }
 
     function getDefaultDayIndex() {
       const d = new Date().getDay();
@@ -1612,6 +1646,7 @@
         activeTab: 'workout',
         darkMode: false,
         autoTimer: true,
+        deloadMode: false,
         weights,
         notes,
         setsDone
@@ -1621,19 +1656,17 @@
     function loadState() {
       const base = createInitialState();
       try {
-        const isV4 = Boolean(localStorage.getItem(STORAGE_KEY));
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('gym_plan_v3_visual_state') || localStorage.getItem('gym_plan_v2_focus_state');
+        const isV5 = Boolean(localStorage.getItem(STORAGE_KEY));
+        const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('gym_plan_v4_vtaper_state')
+          || localStorage.getItem('gym_plan_v3_visual_state')
+          || localStorage.getItem('gym_plan_v2_focus_state');
         if (!raw) return base;
         const parsed = JSON.parse(raw);
         const mergedWeights = { ...base.weights, ...(parsed.weights || {}) };
-        if (!isV4) {
-          // Apply new exercise defaults for modified slots during v3 -> v4 upgrade
-          mergedWeights.t1 = base.weights.t1;
-          mergedWeights.w7 = base.weights.w7;
-          mergedWeights.w8 = base.weights.w8;
-          if (parsed.weights && parsed.weights.th6) mergedWeights.t8 = parsed.weights.th6; // Carry over Reverse Fly weight to Tuesday
+        if (!isV5) {
+          if (mergedWeights.w5 === '20 kg') mergedWeights.w5 = base.weights.w5;
         }
-        // Always ensure setsDone array length matches current DEFAULT_PLAN set count!
         const mergedSetsDone = { ...base.setsDone };
         DEFAULT_PLAN.forEach(day => {
           day.exercises.forEach(ex => {
@@ -1646,6 +1679,7 @@
           ...base,
           ...parsed,
           activeTab: safeTab,
+          deloadMode: Boolean(parsed.deloadMode),
           weights: mergedWeights,
           notes: { ...base.notes, ...(parsed.notes || {}) },
           setsDone: mergedSetsDone,
@@ -1665,9 +1699,15 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
-    function isExerciseDone(ex) {
+    function getActiveSetsSlice(ex) {
+      const n = getEffectiveSets(ex);
       const arr = state.setsDone[ex.id] || [];
-      return arr.length > 0 && arr.every(Boolean);
+      return Array.from({ length: n }, (_, i) => Boolean(arr[i]));
+    }
+
+    function isExerciseDone(ex) {
+      const slice = getActiveSetsSlice(ex);
+      return slice.length > 0 && slice.every(Boolean);
     }
 
     function countDayProgress(day) {
@@ -1799,6 +1839,8 @@
       document.getElementById('themeToggle').textContent = state.darkMode ? '☀️' : '🌙';
       document.getElementById('darkModeSwitch').classList.toggle('on', state.darkMode);
       document.getElementById('autoTimerSwitch').classList.toggle('on', state.autoTimer);
+      document.getElementById('deloadSwitch').classList.toggle('on', Boolean(state.deloadMode));
+      document.getElementById('deloadBanner').classList.toggle('active', Boolean(state.deloadMode));
       document.getElementById('metaThemeColor').setAttribute('content', state.darkMode ? '#0D1414' : '#173B3B');
     }
 
@@ -1858,7 +1900,8 @@
       if (exIdx >= day.exercises.length) exIdx = 0;
       state.activeExerciseByDay[state.activeDayIndex] = exIdx;
       const ex = day.exercises[exIdx];
-      const setsArr = state.setsDone[ex.id] || Array(ex.sets).fill(false);
+      const effSets = getEffectiveSets(ex);
+      const setsArr = getActiveSetsSlice(ex);
       const exDone = setsArr.every(Boolean);
 
       // Stepper
@@ -1887,7 +1930,7 @@
       document.getElementById('cardCue').innerHTML = `<strong>Ausführung:</strong> ${ex.cue}`;
       document.getElementById('cardTitle').textContent = ex.name;
       document.getElementById('cardFocus').textContent = ex.focus;
-      document.getElementById('cardTarget').textContent = ex.target;
+      document.getElementById('cardTarget').textContent = getEffectiveTarget(ex);
       document.getElementById('wtInput').value = state.weights[ex.id] ?? ex.weight;
 
       // Sets
@@ -1896,7 +1939,7 @@
       const setsLabel = document.getElementById('setsLabel');
       setsContainer.innerHTML = '';
 
-      if (ex.sets === 1) {
+      if (effSets === 1) {
         setsLabel.textContent = 'Aufgabe abhaken';
         toggleAllBtn.style.display = 'none';
         const btn = document.createElement('button');
@@ -1904,8 +1947,10 @@
         btn.className = 'single-done-btn' + (setsArr[0] ? ' checked' : '');
         btn.textContent = setsArr[0] ? '✅ Erledigt!' : '⬜ Als erledigt abhaken';
         btn.addEventListener('click', () => {
-          setsArr[0] = !setsArr[0];
-          state.setsDone[ex.id] = setsArr;
+          const full = Array.from({ length: ex.sets }, (_, idx) => Boolean((state.setsDone[ex.id] || [])[idx]));
+          full[0] = !setsArr[0];
+          state.setsDone[ex.id] = full;
+          setsArr[0] = full[0];
           vibrate(25);
           if (setsArr[0] && state.autoTimer && ex.rest > 0) startTimer(ex.rest);
           saveState();
@@ -1913,7 +1958,7 @@
         });
         setsContainer.appendChild(btn);
       } else {
-        setsLabel.textContent = `Sätze (${setsArr.filter(Boolean).length} / ${ex.sets})`;
+        setsLabel.textContent = `Sätze (${setsArr.filter(Boolean).length} / ${effSets})`;
         toggleAllBtn.style.display = 'inline';
         toggleAllBtn.textContent = exDone ? 'Alle leeren' : 'Alle abhaken';
         const grid = document.createElement('div');
@@ -1924,8 +1969,10 @@
           b.className = 'set-btn' + (checked ? ' checked' : '');
           b.innerHTML = `<span class="s-num">Satz ${sIdx + 1}</span><span class="s-state">${checked ? '✓' : sIdx + 1}</span>`;
           b.addEventListener('click', () => {
-            setsArr[sIdx] = !setsArr[sIdx];
-            state.setsDone[ex.id] = setsArr;
+            const full = Array.from({ length: ex.sets }, (_, idx) => Boolean((state.setsDone[ex.id] || [])[idx]));
+            full[sIdx] = !setsArr[sIdx];
+            state.setsDone[ex.id] = full;
+            setsArr[sIdx] = full[sIdx];
             vibrate(25);
             if (setsArr[sIdx] && state.autoTimer && ex.rest > 0) startTimer(ex.rest);
             if (setsArr.every(Boolean) && countDayProgress(day).isComplete) {
@@ -1973,7 +2020,7 @@
         totalTasks += p.total;
         doneTasks += p.done;
         d.exercises.forEach(ex => {
-          const arr = state.setsDone[ex.id] || [];
+          const arr = getActiveSetsSlice(ex);
           totalSets += arr.length;
           doneSets += arr.filter(Boolean).length;
         });
@@ -1993,9 +2040,10 @@
       const list = document.getElementById('compactList');
       list.innerHTML = '';
       day.exercises.forEach((ex, i) => {
-        const setsArr = state.setsDone[ex.id] || Array(ex.sets).fill(false);
+        const effSets = getEffectiveSets(ex);
+        const setsArr = getActiveSetsSlice(ex);
         const doneCount = setsArr.filter(Boolean).length;
-        const done = doneCount === setsArr.length;
+        const done = doneCount === effSets;
 
         const row = document.createElement('div');
         row.className = 'compact-row' + (done ? ' row-done' : '');
@@ -2009,7 +2057,7 @@
         info.innerHTML = `
           <div class="compact-name">${ex.name}</div>
           <div class="compact-sub">
-            <span class="mini-tag">${ex.target}</span>
+            <span class="mini-tag">${getEffectiveTarget(ex)}</span>
             <span>${state.weights[ex.id] ?? ex.weight}</span>
           </div>
         `;
@@ -2017,7 +2065,7 @@
         const chk = document.createElement('button');
         chk.type = 'button';
         chk.className = 'compact-check' + (done ? ' checked' : '');
-        chk.textContent = done ? '✓' : (ex.sets > 1 ? `${doneCount}/${ex.sets}` : '○');
+        chk.textContent = done ? '✓' : (effSets > 1 ? `${doneCount}/${effSets}` : '○');
         chk.addEventListener('click', (e) => {
           e.stopPropagation();
           state.setsDone[ex.id] = Array(ex.sets).fill(!done);
@@ -2089,6 +2137,12 @@
         saveState();
         applyTheme();
         showToast(state.autoTimer ? 'Auto-Pausen-Timer AN' : 'Auto-Pausen-Timer AUS');
+      });
+      document.getElementById('deloadSwitch').addEventListener('click', () => {
+        state.deloadMode = !state.deloadMode;
+        saveState();
+        renderAll();
+        showToast(state.deloadMode ? 'Deload-Woche AN (Sätze halbiert)' : 'Normaler Aufbau-Plan aktiv');
       });
 
       document.getElementById('wtMinus').addEventListener('click', () => {
